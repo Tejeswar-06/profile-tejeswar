@@ -4,7 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tejeswar N B — ECE Engineer</title>
+<meta name="description" content="Tejeswar N B — Electronics & Communication Engineer researching wireless communication, networking, antenna design and satellite systems. Project Associate, IITMSAT, IIT Madras.">
+<meta name="author" content="Tejeswar N B">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Tejeswar N B — ECE Engineer">
+<meta property="og:description" content="Wireless communication, networking, antenna design and satellite systems. Projects, publications and experience.">
+<meta name="theme-color" content="#08080c">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Tejeswar N B","jobTitle":"Electronics and Communication Engineer","email":"mailto:tejeswarbalasubramanian@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Chennai","addressCountry":"IN"},"alumniOf":"B.S. Abdur Rahman Crescent Institute of Science and Technology","sameAs":["https://www.linkedin.com/in/tejeswar-n-b-15443629b/","https://github.com/Tejeswar-06"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200;12..96,400;12..96,500;12..96,700;12..96,800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -13,10 +21,12 @@
   --paper2:#ede8da;
   --card:#ffffff;
   --accent:#e8400c;
+  --accent-ink:#c2360a;
   --accent2:#1a1a2e;
   --blue:#0047ff;
   --gold:#c9a84c;
-  --muted:#6b6560;
+  --green:#1f7a4d;
+  --muted:#5f5a55;
   --border:rgba(8,8,12,0.1);
   --display:'Bricolage Grotesque',sans-serif;
   --mono:'Space Mono',monospace;
@@ -24,17 +34,25 @@
   --r8:8px; --r16:16px; --r24:24px;
 }
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;font-size:16px}
+html{scroll-behavior:smooth;font-size:16px;scroll-padding-top:80px}
 body{
   font-family:var(--body);
   background:var(--paper);
   color:var(--ink);
   overflow-x:hidden;
-  cursor:none;
 }
+body.has-cur,body.has-cur *{cursor:none!important}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:10px;z-index:10001;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:8px;font-family:var(--mono);font-size:.75rem}
+.skip:focus{left:12px}
+
+/* ── SCROLL PROGRESS ── */
+#prog{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);z-index:1001}
 
 /* ── CUSTOM CURSOR ── */
-#cur{position:fixed;top:0;left:0;z-index:9999;pointer-events:none;mix-blend-mode:multiply}
+#cur{position:fixed;top:0;left:0;z-index:9999;pointer-events:none;mix-blend-mode:multiply;display:none}
+body.has-cur #cur{display:block;opacity:0;transition:opacity .3s}
+body.cur-moved #cur{opacity:1}
 #cur .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);position:absolute;transform:translate(-50%,-50%);transition:transform .15s}
 #cur .ring{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--accent);position:absolute;transform:translate(-50%,-50%);transition:width .3s,height .3s,opacity .3s,border-color .3s}
 body:has(a:hover) #cur .ring,
@@ -53,11 +71,11 @@ body:has(button:hover) #cur .ring{width:60px;height:60px;opacity:.5}
   overflow:hidden;
 }
 .loader-text span{display:inline-block;transform:translateY(100%);animation:slideUp .8s cubic-bezier(.16,1,.3,1) forwards}
-.loader-text span:nth-child(2){animation-delay:.1s}
+.loader-text span:nth-child(2){animation-delay:.1s;color:var(--accent)}
 .loader-text span:nth-child(3){animation-delay:.2s}
 .loader-bar{width:200px;height:2px;background:rgba(255,255,255,.15);border-radius:2px;overflow:hidden}
-.loader-fill{height:100%;background:var(--accent);width:0;animation:fill 1.4s .3s cubic-bezier(.16,1,.3,1) forwards}
-#loader.done{animation:loaderOut .6s .2s cubic-bezier(.7,0,.3,1) forwards}
+.loader-fill{height:100%;background:var(--accent);width:0;animation:fill 1s .2s cubic-bezier(.16,1,.3,1) forwards}
+#loader.done{animation:loaderOut .6s .1s cubic-bezier(.7,0,.3,1) forwards}
 @keyframes slideUp{to{transform:translateY(0)}}
 @keyframes fill{to{width:100%}}
 @keyframes loaderOut{to{transform:translateY(-100%)}}
@@ -70,35 +88,46 @@ body::after{
 }
 
 /* ── NAV ── */
-nav{
+nav#nav{
   position:fixed;top:0;left:0;width:100%;z-index:1000;
   padding:20px 0;transition:all .4s ease;
 }
-nav.scrolled{
+nav#nav.scrolled{
   background:rgba(244,240,232,.92);
-  backdrop-filter:blur(20px);
-  padding:14px 0;
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  padding:12px 0;
   border-bottom:1px solid var(--border);
 }
-.nav-wrap{max-width:1300px;margin:0 auto;padding:0 clamp(20px,5vw,60px);display:flex;align-items:center;justify-content:space-between}
-.nav-logo{font-family:var(--display);font-size:1.3rem;font-weight:800;letter-spacing:-.04em;text-decoration:none;color:var(--ink);cursor:none}
+.nav-wrap{max-width:1300px;margin:0 auto;padding:0 clamp(20px,5vw,60px);display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.nav-logo{font-family:var(--display);font-size:1.3rem;font-weight:800;letter-spacing:-.04em;text-decoration:none;color:var(--ink)}
 .nav-logo em{color:var(--accent);font-style:normal}
-.nav-links{display:flex;gap:2.5rem;list-style:none}
-.nav-links a{font-family:var(--mono);font-size:.72rem;text-decoration:none;color:var(--muted);transition:color .3s;cursor:none;letter-spacing:.02em}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{position:relative;font-family:var(--mono);font-size:.72rem;text-decoration:none;color:var(--muted);transition:color .3s;letter-spacing:.02em;padding:8px 0;display:inline-block}
+.nav-links a::after{content:'';position:absolute;left:0;right:0;bottom:2px;height:1.5px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.16,1,.3,1)}
 .nav-links a:hover{color:var(--accent)}
+.nav-links a.active{color:var(--ink)}
+.nav-links a.active::after{transform:scaleX(1)}
+.nav-right{display:flex;align-items:center;gap:.6rem}
 .nav-badge{
-  font-family:var(--mono);font-size:.7rem;padding:7px 16px;
+  font-family:var(--mono);font-size:.7rem;padding:9px 16px;
   border-radius:100px;border:1.5px solid var(--ink);
-  text-decoration:none;color:var(--ink);transition:all .3s;cursor:none;
+  text-decoration:none;color:var(--ink);transition:all .3s;white-space:nowrap;
 }
 .nav-badge:hover{background:var(--ink);color:var(--paper)}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);align-items:center;justify-content:center}
+.burger span{display:block;width:16px;height:1.5px;background:currentColor;position:relative;transition:background .3s}
+.burger span::before,.burger span::after{content:'';position:absolute;left:0;width:16px;height:1.5px;background:currentColor;transition:transform .3s}
+.burger span::before{top:-5px}.burger span::after{top:5px}
+nav#nav.open .burger span{background:transparent}
+nav#nav.open .burger span::before{transform:translateY(5px) rotate(45deg)}
+nav#nav.open .burger span::after{transform:translateY(-5px) rotate(-45deg)}
 
 /* ── SECTIONS ── */
 .wrap{max-width:1300px;margin:0 auto;padding:0 clamp(20px,5vw,60px);position:relative;z-index:2}
 section{position:relative;z-index:2}
 
 /* ── HERO ── */
-.hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;overflow:hidden}
+.hero{min-height:100vh;display:flex;align-items:center;padding:130px 0 80px;overflow:hidden}
 .hero-inner{display:grid;grid-template-columns:1fr auto;gap:4rem;align-items:end;width:100%}
 .hero-eyebrow{
   font-family:var(--mono);font-size:.75rem;letter-spacing:.2em;
@@ -114,39 +143,52 @@ section{position:relative;z-index:2}
   color:var(--ink);
   opacity:0;animation:fadeUp .9s .55s cubic-bezier(.16,1,.3,1) forwards;
 }
-.hero-headline .accent{color:var(--accent);display:block}
+.hero-headline span{display:block}
 .hero-headline .outline{
   -webkit-text-stroke:2px var(--ink);
-  color:transparent;display:block;
+  color:transparent;
 }
+.hero-role{
+  margin-top:2rem;font-family:var(--display);font-size:clamp(1.2rem,2vw,1.55rem);font-weight:500;letter-spacing:-.02em;max-width:620px;line-height:1.3;
+  opacity:0;animation:fadeUp .8s .65s cubic-bezier(.16,1,.3,1) forwards;
+}
+.hero-role b{color:var(--accent);font-weight:700}
 .hero-sub{
-  margin-top:2rem;font-size:1.05rem;color:var(--muted);max-width:500px;line-height:1.8;
-  opacity:0;animation:fadeUp .8s .7s cubic-bezier(.16,1,.3,1) forwards;
+  margin-top:1.2rem;font-size:1.05rem;color:var(--muted);max-width:560px;line-height:1.8;
+  opacity:0;animation:fadeUp .8s .75s cubic-bezier(.16,1,.3,1) forwards;
 }
 .hero-actions{
   margin-top:2.5rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;
   opacity:0;animation:fadeUp .8s .85s cubic-bezier(.16,1,.3,1) forwards;
 }
+.hero-open{
+  margin-top:2.2rem;display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.7rem;color:var(--muted);letter-spacing:.04em;
+  opacity:0;animation:fadeUp .8s .95s cubic-bezier(.16,1,.3,1) forwards;
+}
+.hero-open i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(31,122,77,.5);animation:ping 2.2s infinite;flex-shrink:0}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(31,122,77,0)}100%{box-shadow:0 0 0 0 rgba(31,122,77,0)}}
 .btn{
   display:inline-flex;align-items:center;gap:8px;
-  padding:14px 28px;border-radius:100px;
+  padding:14px 28px;border-radius:100px;min-height:48px;
   font-family:var(--mono);font-size:.78rem;text-decoration:none;
-  transition:all .35s cubic-bezier(.16,1,.3,1);cursor:none;letter-spacing:.03em;
-  border:1.5px solid transparent;
+  transition:all .35s cubic-bezier(.16,1,.3,1);letter-spacing:.03em;
+  border:1.5px solid transparent;cursor:pointer;
 }
 .btn-filled{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .btn-filled:hover{background:var(--accent);border-color:var(--accent);transform:translateY(-3px)}
-.btn-outline{border-color:var(--border);color:var(--ink);background:transparent}
+.btn-outline{border-color:rgba(8,8,12,.25);color:var(--ink);background:transparent}
 .btn-outline:hover{border-color:var(--ink);transform:translateY(-3px)}
+.btn-accent{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-accent:hover{background:var(--ink);border-color:var(--ink);transform:translateY(-3px)}
 .hero-stats{
   display:grid;grid-template-columns:1fr;gap:1.5rem;align-self:end;
   opacity:0;animation:fadeLeft .8s .6s cubic-bezier(.16,1,.3,1) forwards;
   padding-bottom:8px;
 }
-.stat{border-top:1px solid var(--border);padding-top:1rem;min-width:140px}
-.stat-n{font-family:var(--display);font-size:2.8rem;font-weight:800;line-height:1;letter-spacing:-.04em}
-.stat-n span{color:var(--accent)}
-.stat-l{font-family:var(--mono);font-size:.65rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
+.stat{border-top:1px solid var(--border);padding-top:1rem;min-width:160px}
+.stat-n{font-family:var(--display);font-size:2.8rem;font-weight:800;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.stat-n .plus{color:var(--accent)}
+.stat-l{font-family:var(--mono);font-size:.65rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-top:6px}
 
 /* Marquee */
 .marquee-wrap{
@@ -154,13 +196,14 @@ section{position:relative;z-index:2}
   padding:16px 0;margin:0;background:var(--ink);position:relative;z-index:2;
 }
 .marquee-track{
-  display:flex;gap:3rem;white-space:nowrap;
-  animation:marquee 25s linear infinite;
+  display:flex;gap:3rem;white-space:nowrap;width:max-content;
+  animation:marquee 40s linear infinite;
 }
+.marquee-wrap:hover .marquee-track{animation-play-state:paused}
 .marquee-item{
   font-family:var(--display);font-size:1rem;font-weight:700;
   color:var(--paper);letter-spacing:.05em;text-transform:uppercase;
-  flex-shrink:0;display:flex;align-items:center;gap:1rem;
+  flex-shrink:0;display:flex;align-items:center;gap:3rem;
 }
 .marquee-item .dot{color:var(--accent)}
 @keyframes marquee{to{transform:translateX(-50%)}}
@@ -170,19 +213,21 @@ section{position:relative;z-index:2}
 .about-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:6rem;align-items:start}
 .sec-label{
   font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--accent);margin-bottom:1.2rem;display:flex;align-items:center;gap:8px;
+  color:var(--accent-ink);margin-bottom:1.2rem;display:flex;align-items:center;gap:8px;
 }
 .sec-label::before{content:'';width:24px;height:1.5px;background:var(--accent)}
 .sec-title{
   font-family:var(--display);font-size:clamp(2.2rem,4vw,3.5rem);font-weight:800;
-  line-height:1.05;letter-spacing:-.04em;color:var(--ink);margin-bottom:2rem;
+  line-height:1.05;letter-spacing:-.04em;color:var(--ink);margin-bottom:1rem;
 }
+.sec-intro{font-size:1rem;color:var(--muted);line-height:1.8;max-width:620px;margin-bottom:3rem}
 .about-para{font-size:.97rem;color:var(--muted);line-height:1.9;margin-bottom:1.2rem}
+.about-para strong{color:var(--ink);font-weight:500}
 .cgpa-block{
   background:var(--ink);color:var(--paper);
   border-radius:var(--r24);padding:2.5rem;
   display:flex;align-items:center;gap:2rem;margin:2.5rem 0;
-  position:relative;overflow:hidden;
+  position:relative;overflow:hidden;flex-wrap:wrap;
 }
 .cgpa-block::before{
   content:'';position:absolute;top:-40px;right:-40px;
@@ -191,31 +236,80 @@ section{position:relative;z-index:2}
 }
 .cgpa-num{font-family:var(--display);font-size:4.5rem;font-weight:800;line-height:1;color:var(--accent)}
 .cgpa-info h4{font-size:1.1rem;font-weight:700;font-family:var(--display);margin-bottom:4px}
-.cgpa-info p{font-size:.85rem;color:rgba(244,240,232,.6)}
-.stack-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.5rem}
+.cgpa-info p{font-size:.85rem;color:rgba(244,240,232,.65)}
+.stack-label{font-family:var(--mono);font-size:.72rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.8rem}
+.stack-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:1rem}
 .pill{
   font-family:var(--mono);font-size:.68rem;padding:7px 14px;
   border-radius:100px;border:1px solid var(--border);
   color:var(--muted);background:var(--card);
-  transition:all .3s;cursor:default;
+  transition:all .3s;
 }
 .pill:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);transform:translateY(-2px)}
-.pill.hot{background:rgba(232,64,12,.08);border-color:rgba(232,64,12,.3);color:var(--accent)}
+.pill.hot{background:rgba(232,64,12,.08);border-color:rgba(232,64,12,.3);color:var(--accent-ink)}
 .info-list{display:flex;flex-direction:column;gap:.85rem;margin-top:2rem}
 .info-row{
   display:flex;align-items:center;gap:14px;
   background:var(--card);border:1px solid var(--border);
-  border-radius:var(--r16);padding:14px 18px;
+  border-radius:var(--r16);padding:14px 18px;text-decoration:none;color:inherit;
   transition:all .35s cubic-bezier(.16,1,.3,1);
 }
 .info-row:hover{transform:translateX(8px);border-color:rgba(8,8,12,.2)}
 .info-icon{width:38px;height:38px;border-radius:10px;background:rgba(232,64,12,.08);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
-.info-text h5{font-family:var(--mono);font-size:.65rem;color:var(--muted);letter-spacing:.05em;margin-bottom:2px}
-.info-text p{font-size:.88rem;color:var(--ink)}
+.info-text{min-width:0}
+.info-text h5{font-family:var(--mono);font-size:.65rem;color:var(--muted);letter-spacing:.05em;margin-bottom:2px;font-weight:400}
+.info-text p{font-size:.88rem;color:var(--ink);overflow-wrap:anywhere}
+
+/* ── INTERESTS ── */
+.h-scroll-section{padding:40px 0 100px;overflow:hidden;position:relative;z-index:2}
+.h-scroll-track{
+  display:flex;gap:1.5rem;
+  animation:hscroll 50s linear infinite;
+  width:max-content;padding:12px 0;
+}
+.h-scroll-track:hover{animation-play-state:paused}
+.interest-chip{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r24);
+  padding:2rem;flex-shrink:0;width:300px;
+  transition:all .4s cubic-bezier(.16,1,.3,1);
+}
+.interest-chip:hover{transform:translateY(-8px) scale(1.02);border-color:var(--accent);box-shadow:0 20px 60px rgba(8,8,12,.1)}
+.interest-chip.core{background:var(--ink);border-color:var(--ink)}
+.interest-chip.core h3{color:var(--paper)}
+.interest-chip.core p{color:rgba(244,240,232,.65)}
+.interest-chip .ic-icon{font-size:2rem;margin-bottom:.8rem;display:block}
+.interest-chip .ic-tag{display:inline-block;font-family:var(--mono);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.6rem}
+.interest-chip h3{font-family:var(--display);font-size:1.05rem;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin-bottom:.5rem}
+.interest-chip p{font-size:.84rem;color:var(--muted);line-height:1.7}
+@keyframes hscroll{to{transform:translateX(-50%)}}
+
+/* ── EDUCATION ── */
+.education-section{padding:80px 0 120px}
+.edu-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1.5rem}
+.edu-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r24);
+  padding:2rem;transition:all .4s cubic-bezier(.16,1,.3,1);display:flex;flex-direction:column;
+}
+.edu-card:hover{transform:translateY(-6px);box-shadow:0 24px 64px rgba(8,8,12,.08)}
+.edu-card.main{background:var(--ink);border-color:var(--ink)}
+.edu-card.main h3{color:var(--paper)}
+.edu-card.main h4,.edu-card.main .edu-grade-lbl,.edu-card.main .edu-note{color:rgba(244,240,232,.65)}
+.edu-year{
+  font-family:var(--mono);font-size:.68rem;color:var(--accent-ink);
+  background:rgba(232,64,12,.08);border:1px solid rgba(232,64,12,.2);
+  padding:4px 12px;border-radius:100px;display:inline-block;align-self:flex-start;
+  letter-spacing:.08em;margin-bottom:1rem;
+}
+.edu-card.main .edu-year{color:var(--accent);background:rgba(232,64,12,.15)}
+.edu-card h3{font-family:var(--display);font-size:1.05rem;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin-bottom:.4rem}
+.edu-card h4{font-size:.84rem;color:var(--muted);line-height:1.55;margin-bottom:1.2rem;font-weight:400}
+.edu-note{font-size:.82rem;color:var(--muted);line-height:1.7;margin-bottom:1.2rem}
+.edu-grade{font-family:var(--display);font-size:2.6rem;font-weight:800;letter-spacing:-.04em;color:var(--accent);margin-top:auto}
+.edu-grade-lbl{font-family:var(--mono);font-size:.65rem;color:var(--muted);margin-top:3px}
 
 /* ── EXPERIENCE ── */
-.experience-section{padding:80px 0 120px;background:var(--paper2)}
-.exp-grid{display:flex;flex-direction:column;gap:1.5rem;margin-top:3rem}
+.experience-section{padding:100px 0 120px;background:var(--paper2)}
+.exp-grid{display:flex;flex-direction:column;gap:1.5rem}
 .exp-card{
   background:var(--card);border:1px solid var(--border);border-radius:var(--r24);
   padding:2.5rem;transition:all .4s cubic-bezier(.16,1,.3,1);
@@ -232,114 +326,161 @@ section{position:relative;z-index:2}
 .exp-card.featured{background:var(--ink);color:var(--paper)}
 .exp-card.featured .exp-org{color:var(--accent)}
 .exp-card.featured .exp-role{color:var(--paper)}
-.exp-card.featured .exp-period{background:rgba(244,240,232,.1);color:rgba(244,240,232,.7)}
-.exp-card.featured .exp-body{color:rgba(244,240,232,.65)}
-.exp-card.featured .exp-point{color:rgba(244,240,232,.8)}
+.exp-card.featured .exp-period{background:rgba(244,240,232,.1);color:rgba(244,240,232,.75)}
+.exp-card.featured .exp-body{color:rgba(244,240,232,.68)}
+.exp-card.featured .exp-point{color:rgba(244,240,232,.85)}
 .exp-card.featured .exp-point::before{color:var(--accent)}
+.exp-card.featured .sub-role{border-color:rgba(244,240,232,.12)}
 .exp-header{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
-.exp-role{font-family:var(--display);font-size:1.25rem;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
-.exp-org{font-family:var(--mono);font-size:.75rem;color:var(--accent);margin-top:4px;letter-spacing:.02em}
+.exp-role{font-family:var(--display);font-size:1.3rem;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.exp-org{font-family:var(--mono);font-size:.75rem;color:var(--accent-ink);margin-top:4px;letter-spacing:.02em}
 .exp-period{
   font-family:var(--mono);font-size:.68rem;
   background:rgba(8,8,12,.06);padding:6px 14px;border-radius:100px;
   color:var(--muted);white-space:nowrap;align-self:flex-start;
 }
-.exp-body{font-size:.9rem;color:var(--muted);line-height:1.8;margin-bottom:1.2rem}
+.exp-body{font-size:.92rem;color:var(--muted);line-height:1.8;margin-bottom:1.2rem}
 .exp-points{display:flex;flex-direction:column;gap:.6rem}
-.exp-point{font-size:.87rem;color:var(--ink);display:flex;gap:10px;align-items:flex-start}
+.exp-point{font-size:.88rem;color:var(--ink);display:flex;gap:10px;align-items:flex-start;line-height:1.65}
 .exp-point::before{content:'→';color:var(--accent);flex-shrink:0;font-weight:700}
-/* IITM badge */
+.sub-role{margin-top:2rem;padding-top:2rem;border-top:1px solid var(--border)}
 .iitm-tag{
   display:inline-flex;align-items:center;gap:8px;
   background:linear-gradient(135deg,var(--gold),#e8c66a);
   color:#3a2a00;font-family:var(--mono);font-size:.68rem;
   padding:5px 12px;border-radius:100px;font-weight:700;
-  margin-bottom:.8rem;letter-spacing:.04em;
+  margin-bottom:1rem;letter-spacing:.04em;
 }
+.exp-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:1.4rem}
 
 /* ── PROJECTS ── */
-.projects-section{padding:80px 0 120px}
-.projects-filter{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:3rem}
+.projects-section{padding:100px 0 120px}
+.projects-filter{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.2rem}
 .filter-btn{
-  font-family:var(--mono);font-size:.68rem;padding:8px 16px;border-radius:100px;
+  font-family:var(--mono);font-size:.68rem;padding:10px 16px;border-radius:100px;min-height:40px;
   border:1.5px solid var(--border);background:transparent;color:var(--muted);
-  cursor:none;transition:all .3s;
+  transition:all .3s;cursor:pointer;
 }
+.filter-btn sup{font-size:.55rem;margin-left:3px;opacity:.7}
 .filter-btn.active,.filter-btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.proj-legend{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.2rem;margin-bottom:2.5rem;font-family:var(--mono);font-size:.66rem;color:var(--muted)}
 .projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem}
 .proj-card{
   background:var(--card);border:1px solid var(--border);border-radius:var(--r24);
-  padding:2rem;transition:all .4s cubic-bezier(.16,1,.3,1);position:relative;overflow:hidden;
-  cursor:default;
+  padding:2rem;transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .4s cubic-bezier(.16,1,.3,1);position:relative;overflow:hidden;
+  display:flex;flex-direction:column;
 }
+.proj-card[hidden]{display:none}
 .proj-card::before{
-  content:'';position:absolute;inset:0;
-  background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(232,64,12,.06) 0%,transparent 60%);
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(232,64,12,.07) 0%,transparent 60%);
   opacity:0;transition:opacity .4s;
 }
 .proj-card:hover{transform:translateY(-8px);box-shadow:0 30px 80px rgba(8,8,12,.1)}
 .proj-card:hover::before{opacity:1}
 .proj-card.span2{grid-column:span 2}
-.proj-num{font-family:var(--mono);font-size:5rem;font-weight:700;color:rgba(8,8,12,.04);position:absolute;top:.5rem;right:1rem;line-height:1}
-.proj-icon{width:48px;height:48px;border-radius:12px;background:rgba(8,8,12,.05);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:1.2rem;transition:transform .4s}
+.proj-num{font-family:var(--mono);font-size:5rem;font-weight:700;color:rgba(8,8,12,.04);position:absolute;top:.5rem;right:1rem;line-height:1;pointer-events:none}
+.proj-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:1.2rem;position:relative}
+.proj-icon{width:48px;height:48px;border-radius:12px;background:rgba(8,8,12,.05);display:flex;align-items:center;justify-content:center;font-size:1.2rem;transition:transform .4s;flex-shrink:0}
 .proj-card:hover .proj-icon{transform:rotate(8deg) scale(1.1)}
-.proj-card h3{font-family:var(--display);font-size:1.05rem;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin-bottom:.6rem;line-height:1.35}
-.proj-card p{font-size:.85rem;color:var(--muted);line-height:1.75;margin-bottom:1.2rem}
-.tag-row{display:flex;flex-wrap:wrap;gap:6px}
+.proj-cat{font-family:var(--mono);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem;position:relative}
+.proj-card h3{font-family:var(--display);font-size:1.12rem;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin-bottom:.6rem;line-height:1.35;position:relative}
+.proj-card p{font-size:.86rem;color:var(--muted);line-height:1.75;margin-bottom:1.2rem;position:relative}
+.proj-metric{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:.2rem 0 1rem;position:relative}
+.proj-metric b{font-family:var(--display);font-size:2.4rem;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--accent)}
+.proj-metric span{font-family:var(--mono);font-size:.62rem;color:var(--muted);letter-spacing:.04em;max-width:22ch;line-height:1.5}
+.proj-out{font-family:var(--mono);font-size:.66rem;color:var(--ink);border-top:1px dashed var(--border);padding-top:.8rem;margin-bottom:1rem;position:relative;line-height:1.6}
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;position:relative}
 .tag{font-family:var(--mono);font-size:.62rem;padding:4px 10px;border-radius:4px;background:rgba(8,8,12,.04);border:1px solid var(--border);color:var(--muted)}
 .proj-card.dark{background:var(--ink);border-color:transparent}
 .proj-card.dark h3{color:var(--paper)}
-.proj-card.dark p{color:rgba(244,240,232,.55)}
-.proj-card.dark .proj-num{color:rgba(244,240,232,.04)}
+.proj-card.dark p{color:rgba(244,240,232,.62)}
+.proj-card.dark .proj-cat,.proj-card.dark .proj-metric span{color:rgba(244,240,232,.6)}
+.proj-card.dark .proj-out{color:rgba(244,240,232,.85);border-color:rgba(244,240,232,.15)}
+.proj-card.dark .proj-num{color:rgba(244,240,232,.05)}
 .proj-card.dark .proj-icon{background:rgba(232,64,12,.15)}
-.proj-card.dark .tag{background:rgba(244,240,232,.06);border-color:rgba(244,240,232,.1);color:rgba(244,240,232,.5)}
-.wip-badge{
-  display:inline-flex;align-items:center;gap:5px;
-  background:rgba(232,64,12,.1);color:var(--accent);
-  font-family:var(--mono);font-size:.6rem;padding:3px 9px;border-radius:100px;
-  margin-bottom:.6rem;border:1px solid rgba(232,64,12,.2);
+.proj-card.dark .tag{background:rgba(244,240,232,.06);border-color:rgba(244,240,232,.1);color:rgba(244,240,232,.6)}
+.st{
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+  font-family:var(--mono);font-size:.6rem;padding:4px 10px;border-radius:100px;border:1px solid;
 }
-.wip-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);animation:blink 1.2s ease-in-out infinite}
+.st::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.st-pub{color:var(--green);background:rgba(31,122,77,.08);border-color:rgba(31,122,77,.25)}
+.st-rev{color:#8a5a00;background:rgba(201,168,76,.14);border-color:rgba(201,168,76,.4)}
+.st-on{color:var(--accent-ink);background:rgba(232,64,12,.08);border-color:rgba(232,64,12,.25)}
+.st-on::before{animation:blink 1.2s ease-in-out infinite}
+.st-done{color:var(--muted);background:rgba(8,8,12,.04);border-color:var(--border)}
+.proj-card.dark .st-done{color:rgba(244,240,232,.7);background:rgba(244,240,232,.06);border-color:rgba(244,240,232,.15)}
+.proj-card.dark .st-rev{color:#e3c26a}
+.proj-card.dark .st-on{color:#ff7a4d}
+.proj-card.dark .st-pub{color:#5fd39a}
 
 /* ── PUBLICATIONS ── */
-.pub-section{padding:80px 0 120px;background:var(--paper2)}
-.pub-grid{display:flex;flex-direction:column;gap:1.5rem;margin-top:3rem}
+.pub-section{padding:100px 0 120px;background:var(--paper2)}
+.pub-group-h{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:3rem 0 1.2rem;padding-bottom:1rem;border-bottom:1px solid rgba(8,8,12,.18)}
+.pub-group-h:first-of-type{margin-top:0}
+.pub-group-h h3{font-family:var(--display);font-size:1.5rem;font-weight:700;letter-spacing:-.03em}
+.pub-grid{display:flex;flex-direction:column;gap:1.2rem}
 .pub-card{
   background:var(--card);border:1px solid var(--border);border-radius:var(--r24);
-  padding:2.5rem;transition:all .4s cubic-bezier(.16,1,.3,1);
-  display:grid;grid-template-columns:auto 1fr;gap:2.5rem;align-items:start;
+  padding:2.2rem 2.5rem;transition:all .4s cubic-bezier(.16,1,.3,1);
+  display:grid;grid-template-columns:auto 1fr auto;gap:2rem;align-items:start;
 }
 .pub-card:hover{transform:translateY(-4px);box-shadow:0 20px 60px rgba(8,8,12,.07)}
 .pub-badge{
   width:72px;height:72px;border-radius:50%;
   background:var(--ink);display:flex;align-items:center;justify-content:center;
-  font-family:var(--display);font-size:1.1rem;font-weight:800;color:var(--paper);
+  font-family:var(--display);font-size:1rem;font-weight:800;color:var(--paper);
   flex-shrink:0;
 }
 .pub-badge.award{background:linear-gradient(135deg,var(--gold),#e8c66a);color:#3a2a00}
-.pub-conf{font-family:var(--mono);font-size:.68rem;color:var(--accent);letter-spacing:.05em;margin-bottom:.6rem}
-.pub-title{font-family:var(--display);font-size:1.2rem;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin-bottom:.8rem;line-height:1.4}
+.pub-badge.journal{background:var(--accent)}
+.pub-badge.review{background:var(--paper2);color:var(--ink);border:1.5px dashed rgba(8,8,12,.3)}
+.pub-conf{font-family:var(--mono);font-size:.68rem;color:var(--accent-ink);letter-spacing:.04em;margin-bottom:.6rem;line-height:1.6}
+.pub-title{font-family:var(--display);font-size:1.22rem;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin-bottom:.7rem;line-height:1.4}
 .pub-desc{font-size:.88rem;color:var(--muted);line-height:1.8}
+.pub-year{font-family:var(--display);font-size:1.6rem;font-weight:800;letter-spacing:-.03em;color:rgba(8,8,12,.18)}
+.pub-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:1rem}
+.pipeline{background:var(--ink);color:var(--paper);border-radius:var(--r24);padding:2.5rem;margin-top:1.2rem;display:grid;grid-template-columns:1fr 1.6fr;gap:2.5rem;align-items:start}
+.pipeline h4{font-family:var(--display);font-size:1.5rem;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+.pipeline .big{font-family:var(--display);font-size:3.5rem;font-weight:800;color:var(--accent);line-height:1;margin-bottom:.6rem}
+.pipeline p{color:rgba(244,240,232,.65);font-size:.88rem;line-height:1.8;margin-top:.8rem}
+.pipe-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 1.5rem}
+.pipe-list li{padding:.9rem 0;border-bottom:1px solid rgba(244,240,232,.1);font-size:.88rem;color:rgba(244,240,232,.85);display:flex;gap:10px}
+.pipe-list li::before{content:'→';color:var(--accent);font-weight:700}
 
 /* ── ACHIEVEMENTS ── */
-.achieve-section{padding:80px 0 120px}
-.achieve-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;margin-top:3rem}
+.achieve-section{padding:100px 0 120px}
+.achieve-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem}
 .achieve-card{
   background:var(--card);border:1px solid var(--border);border-radius:var(--r24);
   padding:2rem;transition:all .4s cubic-bezier(.16,1,.3,1);position:relative;overflow:hidden;
 }
 .achieve-card:hover{transform:translateY(-6px);box-shadow:0 24px 64px rgba(8,8,12,.09)}
 .achieve-icon{font-size:2rem;margin-bottom:1rem;display:block}
-.achieve-card h3{font-family:var(--display);font-size:1rem;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin-bottom:.5rem}
-.achieve-card p{font-size:.84rem;color:var(--muted);line-height:1.7}
+.achieve-yr{position:absolute;top:1.6rem;right:1.6rem;font-family:var(--mono);font-size:.65rem;color:var(--muted)}
+.achieve-card h3{font-family:var(--display);font-size:1.05rem;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin-bottom:.5rem;line-height:1.35}
+.achieve-card p{font-size:.85rem;color:var(--muted);line-height:1.7}
 .achieve-card.accent-card{background:var(--accent);border-color:transparent}
-.achieve-card.accent-card h3,.achieve-card.accent-card p{color:var(--paper)}
+.achieve-card.accent-card h3,.achieve-card.accent-card p,.achieve-card.accent-card .achieve-yr{color:#fff}
+
+/* ── LEADERSHIP ── */
+.lead-section{padding:100px 0 120px;background:var(--paper2)}
+.lead-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.lead-col{background:var(--card);border:1px solid var(--border);border-radius:var(--r24);padding:2.2rem}
+.lead-col h3{font-family:var(--display);font-size:1.3rem;font-weight:800;letter-spacing:-.03em;margin-bottom:1rem;display:flex;align-items:center;gap:10px}
+.lead-col h3 span{font-size:1.2rem}
+.lead-item{display:grid;grid-template-columns:1fr auto;gap:4px 1rem;padding:1.1rem 0;border-top:1px solid var(--border)}
+.lead-item b{font-family:var(--display);font-size:1rem;font-weight:700;letter-spacing:-.01em}
+.lead-item em{font-style:normal;font-family:var(--mono);font-size:.64rem;color:var(--accent-ink);white-space:nowrap;grid-column:2;grid-row:1;align-self:center}
+.lead-item span{font-size:.85rem;color:var(--muted);line-height:1.65;grid-column:1/3}
 
 /* ── SKILLS ── */
-.skills-section{padding:80px 0 120px;background:var(--ink)}
+.skills-section{padding:100px 0 120px;background:var(--ink)}
 .skills-section .sec-label{color:var(--accent)}
 .skills-section .sec-title{color:var(--paper)}
-.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.5rem;margin-top:3rem}
+.skills-section .sec-intro{color:rgba(244,240,232,.6)}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem}
 .skill-group{
   background:rgba(244,240,232,.04);border:1px solid rgba(244,240,232,.08);
   border-radius:var(--r24);padding:2rem;
@@ -351,12 +492,17 @@ section{position:relative;z-index:2}
 .sg-pill{
   font-family:var(--mono);font-size:.67rem;padding:6px 12px;border-radius:6px;
   background:rgba(244,240,232,.06);border:1px solid rgba(244,240,232,.1);
-  color:rgba(244,240,232,.7);transition:all .3s;cursor:default;
+  color:rgba(244,240,232,.78);transition:all .3s;
 }
 .sg-pill:hover{background:rgba(232,64,12,.2);border-color:rgba(232,64,12,.4);color:var(--paper)}
+.train{margin-top:3.5rem;border-top:1px solid rgba(244,240,232,.1);padding-top:2.5rem}
+.train h3{font-family:var(--mono);font-size:.7rem;color:var(--accent);letter-spacing:.15em;text-transform:uppercase;margin-bottom:1.2rem;font-weight:400}
+.train-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0 1.5rem}
+.train-list li{padding:.9rem 0;border-bottom:1px solid rgba(244,240,232,.08);font-size:.86rem;color:rgba(244,240,232,.62);line-height:1.6}
+.train-list b{color:var(--paper);font-weight:500}
 
 /* ── CONTACT ── */
-.contact-section{padding:80px 0 120px}
+.contact-section{padding:100px 0 120px}
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
 .contact-cta{
   font-family:var(--display);font-size:clamp(2.5rem,5vw,4.5rem);
@@ -366,58 +512,64 @@ section{position:relative;z-index:2}
 .contact-cta em{color:var(--accent);font-style:normal}
 .contact-links{display:flex;flex-direction:column;gap:1rem;margin-top:2.5rem}
 .clink{
-  display:flex;align-items:center;gap:16px;text-decoration:none;
+  display:flex;align-items:center;gap:16px;text-decoration:none;color:inherit;
   transition:transform .35s cubic-bezier(.16,1,.3,1);
 }
 .clink:hover{transform:translateX(10px)}
-.clink-icon{width:48px;height:48px;border-radius:12px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1rem;transition:all .3s;flex-shrink:0}
+.clink-icon{width:48px;height:48px;border-radius:12px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1rem;transition:all .3s;flex-shrink:0;background:var(--card)}
 .clink:hover .clink-icon{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.clink-text h5{font-family:var(--mono);font-size:.65rem;color:var(--muted);letter-spacing:.05em;margin-bottom:2px}
-.clink-text p{font-size:.88rem;color:var(--ink)}
+.clink-text{min-width:0}
+.clink-text h5{font-family:var(--mono);font-size:.65rem;color:var(--muted);letter-spacing:.05em;margin-bottom:2px;font-weight:400}
+.clink-text p{font-size:.9rem;color:var(--ink);overflow-wrap:anywhere}
+.copy-btn{margin-left:auto;font-family:var(--mono);font-size:.62rem;padding:8px 12px;border-radius:100px;border:1px solid var(--border);background:var(--card);color:var(--ink);cursor:pointer;transition:all .3s;flex-shrink:0}
+.copy-btn:hover{background:var(--ink);color:var(--paper)}
+.clink-row{display:flex;align-items:center;gap:12px}
 .contact-form{background:var(--card);border:1px solid var(--border);border-radius:var(--r24);padding:2.5rem;position:relative;overflow:hidden}
 .contact-form::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--blue))}
 .form-field{margin-bottom:1.2rem}
 .form-field label{font-family:var(--mono);font-size:.67rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:6px}
 .form-input{
   width:100%;padding:13px 16px;border:1.5px solid var(--border);border-radius:var(--r8);
-  font-family:var(--body);font-size:.92rem;color:var(--ink);
+  font-family:var(--body);font-size:1rem;color:var(--ink);
   background:var(--paper);outline:none;transition:border-color .3s;
 }
 .form-input:focus{border-color:var(--accent)}
-textarea.form-input{min-height:120px;resize:vertical}
+.form-input.err{border-color:var(--accent)}
+textarea.form-input{min-height:130px;resize:vertical}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .submit-btn{
-  width:100%;padding:14px;border:none;border-radius:100px;
+  width:100%;padding:15px;border:none;border-radius:100px;min-height:48px;
   background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:.8rem;
-  cursor:none;transition:all .35s cubic-bezier(.16,1,.3,1);letter-spacing:.05em;
+  transition:all .35s cubic-bezier(.16,1,.3,1);letter-spacing:.05em;cursor:pointer;
 }
 .submit-btn:hover{background:var(--accent);transform:translateY(-3px)}
+.form-note{font-family:var(--mono);font-size:.64rem;color:var(--muted);margin-top:1rem;line-height:1.7}
 
 /* ── FOOTER ── */
 footer{
   background:var(--ink);border-top:1px solid rgba(244,240,232,.08);
-  padding:2.5rem 0;
+  padding:2.5rem 0;position:relative;z-index:2;
 }
 .foot-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
-.foot-copy{font-family:var(--mono);font-size:.72rem;color:rgba(244,240,232,.4)}
-.foot-links{display:flex;gap:2rem}
-.foot-links a{font-family:var(--mono);font-size:.72rem;color:rgba(244,240,232,.4);text-decoration:none;transition:color .3s;cursor:none}
+.foot-copy{font-family:var(--mono);font-size:.72rem;color:rgba(244,240,232,.5)}
+.foot-links{display:flex;gap:2rem;flex-wrap:wrap}
+.foot-links a{font-family:var(--mono);font-size:.72rem;color:rgba(244,240,232,.5);text-decoration:none;transition:color .3s;padding:8px 0}
 .foot-links a:hover{color:var(--accent)}
 
 /* ── SCROLL TOP ── */
 #scrollTop{
   position:fixed;bottom:2rem;right:2rem;z-index:100;
-  width:46px;height:46px;border-radius:50%;
+  width:48px;height:48px;border-radius:50%;
   background:var(--ink);border:none;color:var(--paper);
-  font-size:1rem;cursor:none;opacity:0;transform:translateY(20px);
+  font-size:1rem;opacity:0;transform:translateY(20px);pointer-events:none;cursor:pointer;
   transition:all .4s cubic-bezier(.16,1,.3,1);
 }
-#scrollTop.show{opacity:1;transform:translateY(0)}
+#scrollTop.show{opacity:1;transform:translateY(0);pointer-events:auto}
 #scrollTop:hover{background:var(--accent);transform:translateY(-4px)}
 
 /* ── REVEAL ── */
-.reveal{opacity:0;transform:translateY(40px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
-.reveal.in{opacity:1;transform:translateY(0)}
+.js .reveal{opacity:0;transform:translateY(40px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.js .reveal.in{opacity:1;transform:translateY(0)}
 .reveal-d1{transition-delay:.1s}
 .reveal-d2{transition-delay:.2s}
 .reveal-d3{transition-delay:.3s}
@@ -426,128 +578,141 @@ footer{
 @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
 @keyframes fadeLeft{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
-
-/* ── SPLIT TEXT ANIMATION ── */
-.split-word{overflow:hidden;display:inline-block}
-.split-inner{display:inline-block;transform:translateY(105%);animation:slideUp .9s cubic-bezier(.16,1,.3,1) forwards}
-
-/* ── HORIZONTAL SCROLL SECTION ── */
-.h-scroll-section{padding:80px 0;overflow:hidden}
-.h-scroll-track{
-  display:flex;gap:1.5rem;
-  animation:hscroll 30s linear infinite;
-  width:max-content;
-}
-.h-scroll-track:hover{animation-play-state:paused}
-.interest-chip{
-  background:var(--card);border:1px solid var(--border);border-radius:var(--r24);
-  padding:2rem;flex-shrink:0;width:280px;
-  transition:all .4s cubic-bezier(.16,1,.3,1);
-}
-.interest-chip:hover{transform:translateY(-8px) scale(1.02);border-color:var(--accent);box-shadow:0 20px 60px rgba(8,8,12,.1)}
-.interest-chip .ic-icon{font-size:2rem;margin-bottom:.8rem;display:block}
-.interest-chip h3{font-family:var(--display);font-size:1rem;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin-bottom:.5rem}
-.interest-chip p{font-size:.82rem;color:var(--muted);line-height:1.7}
-@keyframes hscroll{to{transform:translateX(-50%)}}
-
-/* ── EDUCATION ── */
-.education-section{padding:80px 0 120px}
-.edu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
-.edu-card{
-  background:var(--card);border:1px solid var(--border);border-radius:var(--r24);
-  padding:2rem;transition:all .4s cubic-bezier(.16,1,.3,1);
-}
-.edu-card:hover{transform:translateY(-6px);box-shadow:0 24px 64px rgba(8,8,12,.08)}
-.edu-year{
-  font-family:var(--mono);font-size:.68rem;color:var(--accent);
-  background:rgba(232,64,12,.08);border:1px solid rgba(232,64,12,.2);
-  padding:4px 12px;border-radius:100px;display:inline-block;
-  letter-spacing:.08em;margin-bottom:1rem;
-}
-.edu-card h3{font-family:var(--display);font-size:.98rem;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin-bottom:.4rem}
-.edu-card h4{font-size:.82rem;color:var(--muted);line-height:1.55;margin-bottom:1.2rem}
-.edu-grade{font-family:var(--display);font-size:2.5rem;font-weight:800;letter-spacing:-.04em;color:var(--accent)}
-.edu-grade-lbl{font-family:var(--mono);font-size:.65rem;color:var(--muted);margin-top:3px}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.proj-card.pop{animation:cardIn .45s cubic-bezier(.16,1,.3,1)}
 
 /* ── RESPONSIVE ── */
+@media(max-width:1100px){
+  .nav-links{gap:1.3rem}
+}
 @media(max-width:1024px){
-  .hero-inner,.about-grid,.contact-grid{grid-template-columns:1fr}
+  .hero-inner,.about-grid,.contact-grid,.pipeline{grid-template-columns:1fr}
+  .about-grid{gap:3rem}
   .hero-stats{grid-template-columns:repeat(4,1fr)}
+  .stat{min-width:0}
   .edu-grid{grid-template-columns:1fr 1fr}
-  .pub-card{grid-template-columns:1fr}
+  .edu-card.main{grid-column:1/-1}
+  .pub-card{grid-template-columns:auto 1fr}
+  .pub-year{display:none}
+  .lead-grid{grid-template-columns:1fr}
+}
+@media(max-width:940px){
+  .burger{display:inline-flex}
+  .nav-links{
+    position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;
+    background:var(--paper);border-bottom:1px solid var(--border);box-shadow:0 24px 48px rgba(8,8,12,.08);
+    padding:.5rem clamp(20px,5vw,60px) 1.2rem;display:none;
+  }
+  nav#nav.open .nav-links{display:flex}
+  nav#nav.open{background:var(--paper)}
+  .nav-links a{display:flex;width:100%;font-size:.85rem;padding:14px 0;border-bottom:1px solid var(--border)}
+  .nav-links a::after{display:none}
+  .nav-links a.active{color:var(--accent-ink)}
 }
 @media(max-width:768px){
-  .nav-links,.nav-badge{display:none}
+  .hero{min-height:auto}
   .edu-grid{grid-template-columns:1fr}
   .form-row{grid-template-columns:1fr}
   .hero-stats{grid-template-columns:repeat(2,1fr)}
   .proj-card.span2{grid-column:span 1}
+  .projects-grid{grid-template-columns:1fr}
+  .pub-card{grid-template-columns:1fr;padding:1.8rem}
+  .pipe-list{grid-template-columns:1fr}
+  .exp-card,.contact-form,.cgpa-block,.pipeline{padding:1.8rem}
+  .about-section,.education-section{padding:80px 0}
+  #scrollTop{bottom:1.2rem;right:1.2rem}
+}
+@media(max-width:480px){
+  .nav-badge{display:none}
+  .lead-item{grid-template-columns:1fr}
+  .lead-item em{grid-column:1;grid-row:auto}
+  .interest-chip{width:260px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none}
+  .marquee-track,.h-scroll-track{animation:none!important}
+  .h-scroll-track{flex-wrap:wrap;width:auto;padding:12px clamp(20px,5vw,60px)}
 }
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<a class="skip" href="#about">Skip to content</a>
 
 <!-- LOADER -->
-<div id="loader">
+<div id="loader" aria-hidden="true">
   <div class="loader-text">
     <span>T</span><span>.</span><span>NB</span>
   </div>
   <div class="loader-bar"><div class="loader-fill"></div></div>
 </div>
 
-<!-- CURSOR -->
-<div id="cur"><div class="dot"></div><div class="ring"></div></div>
+<!-- CURSOR + PROGRESS -->
+<div id="cur" aria-hidden="true"><div class="dot"></div><div class="ring"></div></div>
+<div id="prog" aria-hidden="true"></div>
 
 <!-- NAV -->
-<nav id="nav">
+<nav id="nav" aria-label="Main">
   <div class="nav-wrap">
     <a href="#home" class="nav-logo">T<em>.</em>NB</a>
-    <ul class="nav-links">
+    <ul class="nav-links" id="navLinks">
       <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#publications">Publications</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <a href="mailto:tejeswarbalasubramanian@gmail.com" class="nav-badge">Get in touch →</a>
+    <div class="nav-right">
+      <a href="resume.pdf" class="nav-badge">Download CV ↓</a>
+      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
+    </div>
   </div>
 </nav>
 
+<main>
 <!-- HERO -->
 <section class="hero" id="home">
   <div class="wrap">
     <div class="hero-inner">
       <div>
-        <div class="hero-eyebrow">Electronics & Communication Engineer</div>
+        <div class="hero-eyebrow">Electronics &amp; Communication Engineer</div>
         <h1 class="hero-headline">
           <span>Tejeswar</span>
           <span class="outline">N&nbsp;B</span>
         </h1>
+        <p class="hero-role">Researching <b>wireless communication</b>, <b>networking</b> and <b>antenna design</b> — from the antenna to the network.</p>
         <p class="hero-sub">
-          Aspiring ECE engineer with a 9.64 CGPA — specialising in RF systems, wireless communications, 
-          embedded design & signal processing. IEEE-published. IIT Madras fellow.
+          Project Associate on the IITMSAT student satellite at IIT Madras and final-year B.Tech ECE student with a 9.66 CGPA.
+          IEEE-published researcher, IIT Madras Summer Fellow, and builder of RF, embedded and SDR systems.
         </p>
         <div class="hero-actions">
           <a href="#projects" class="btn btn-filled">View Projects ↗</a>
+          <a href="resume.pdf" class="btn btn-accent">Download CV ↓</a>
           <a href="#contact" class="btn btn-outline">Let's Connect</a>
         </div>
+        <p class="hero-open"><i aria-hidden="true"></i>Open to research positions, graduate study and engineering roles</p>
       </div>
-      <div class="hero-stats">
+      <div class="hero-stats" id="heroStats">
         <div class="stat">
-          <div class="stat-n"><span id="c1">0</span>.64</div>
+          <div class="stat-n"><span class="count" data-to="9.66" data-dec="2">9.66</span></div>
           <div class="stat-l">CGPA / 10</div>
         </div>
         <div class="stat">
-          <div class="stat-n"><span id="c2">0</span>+</div>
+          <div class="stat-n"><span class="count" id="projStat" data-to="23">23</span><span class="plus">+</span></div>
           <div class="stat-l">Projects</div>
         </div>
         <div class="stat">
-          <div class="stat-n"><span id="c3">0</span></div>
-          <div class="stat-l">Internships</div>
+          <div class="stat-n"><span class="count" data-to="4">4</span></div>
+          <div class="stat-l">Internships &amp; Fellowships</div>
         </div>
         <div class="stat">
-          <div class="stat-n" style="color:var(--accent)">4+</div>
-          <div class="stat-l">IEEE Papers</div>
+          <div class="stat-n"><span class="count" data-to="4">4</span><span class="plus">+</span></div>
+          <div class="stat-l">Published Papers</div>
         </div>
       </div>
     </div>
@@ -555,7 +720,7 @@ footer{
 </section>
 
 <!-- MARQUEE -->
-<div class="marquee-wrap">
+<div class="marquee-wrap" aria-hidden="true">
   <div class="marquee-track" id="mtrack"></div>
 </div>
 
@@ -566,36 +731,39 @@ footer{
       <div class="reveal">
         <div class="sec-label">01 / About</div>
         <div class="info-list">
-          <div class="info-row"><div class="info-icon">✉️</div><div class="info-text"><h5>Email</h5><p>tejeswarbalasubramanian@gmail.com</p></div></div>
+          <a class="info-row" href="mailto:tejeswarbalasubramanian@gmail.com"><div class="info-icon">✉️</div><div class="info-text"><h5>Email</h5><p>tejeswarbalasubramanian@gmail.com</p></div></a>
           <div class="info-row"><div class="info-icon">📍</div><div class="info-text"><h5>Location</h5><p>Chennai, Tamil Nadu, India</p></div></div>
-          <div class="info-row"><div class="info-icon">🏛️</div><div class="info-text"><h5>University</h5><p>B.S.Abdur Rahman Crescent IST</p></div></div>
-          <div class="info-row"><div class="info-icon">🐙</div><div class="info-text"><h5>GitHub</h5><p>github.com/Tejeswar-06</p></div></div>
-          <div class="info-row"><div class="info-icon">💼</div><div class="info-text"><h5>LinkedIn</h5><p>linkedin.com/in/tejeswar-balasubramanian</p></div></div>
-          <div class="info-row"><div class="info-icon">🎂</div><div class="info-text"><h5>Date of Birth</h5><p>06 October 2005</p></div></div>
+          <div class="info-row"><div class="info-icon">🛰️</div><div class="info-text"><h5>Current Role</h5><p>Project Associate — IITMSAT, IIT Madras</p></div></div>
+          <div class="info-row"><div class="info-icon">🏛️</div><div class="info-text"><h5>University</h5><p>B.S. Abdur Rahman Crescent Institute of Science &amp; Technology</p></div></div>
+          <a class="info-row" href="https://github.com/Tejeswar-06" target="_blank" rel="noopener"><div class="info-icon">🐙</div><div class="info-text"><h5>GitHub</h5><p>github.com/Tejeswar-06</p></div></a>
+          <a class="info-row" href="https://www.linkedin.com/in/tejeswar-n-b-15443629b/" target="_blank" rel="noopener"><div class="info-icon">💼</div><div class="info-text"><h5>LinkedIn</h5><p>linkedin.com/in/tejeswar-n-b-15443629b</p></div></a>
+          <div class="info-row"><div class="info-icon">🗣️</div><div class="info-text"><h5>Languages</h5><p>English, Tamil</p></div></div>
         </div>
       </div>
       <div class="reveal reveal-d1">
         <div class="sec-label">/ Who I Am</div>
-        <h2 class="sec-title">Building the future,<br>one circuit at a time</h2>
-        <p class="about-para">I'm a B.Tech ECE student at B.S. Abdur Rahman Crescent IST, driven by deep curiosity for how signals, systems, and circuits shape our connected world.</p>
-        <p class="about-para">From designing PCBs and programming embedded systems to simulating wireless protocols in MATLAB — I bring hands-on, end-to-end perspective to every engineering challenge. Currently a Summer Fellow at <strong>IIT Madras</strong>, Department of Electrical Engineering.</p>
+        <h2 class="sec-title">Making devices communicate — across air, space and future networks</h2>
+        <p class="about-para">Wireless communication fascinates me because it is engineering at every scale: from the shape of an antenna to the behaviour of an entire network. That curiosity drives my research in <strong>wireless communication, networking and antenna design</strong>.</p>
+        <p class="about-para">At <strong>IIT Madras</strong>, I work on the IITMSAT student satellite, developing an SDR-based ground station in GNU Radio, and I am planning a new project on High-Altitude Platform Stations (HAPS). My research spans Wi-Fi 8 (IEEE 802.11bn) and Open RAN networks, 28 GHz phased arrays and terahertz antennas for 6G — supported by hands-on work in embedded systems, PCB design and signal processing.</p>
+        <p class="about-para">Beyond research, I serve as <strong>Vice President of the Crescent Student Council</strong> and <strong>General Secretary of the Society of Electronics and Communication Engineering</strong>.</p>
         <div class="cgpa-block">
-          <div class="cgpa-num">9.64</div>
+          <div class="cgpa-num">9.66</div>
           <div class="cgpa-info">
             <h4>Academic Excellence</h4>
-            <p>CGPA — B.Tech ECE, 2023–2027</p>
-            <p style="margin-top:4px;color:var(--accent);font-size:.82rem">B.S.Abdur Rahman Crescent IST</p>
+            <p>CGPA — B.Tech ECE, 2023–2027 (through semester 6)</p>
+            <p style="margin-top:4px;color:var(--accent);font-size:.82rem">B.S. Abdur Rahman Crescent IST</p>
           </div>
         </div>
-        <p class="about-para" style="font-family:var(--mono);font-size:.72rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.8rem">Core Technical Stack</p>
+        <p class="stack-label">Core Technical Stack</p>
         <div class="stack-pills">
           <span class="pill hot">GNU Radio</span><span class="pill hot">MATLAB</span>
-          <span class="pill hot">KiCad</span><span class="pill hot">Python</span>
-          <span class="pill">HFSS / CST</span><span class="pill">Verilog HDL</span>
-          <span class="pill">Open5GS</span><span class="pill">Cadence</span>
-          <span class="pill">Arduino IDE</span><span class="pill">Embedded C</span>
-          <span class="pill">Gpredict</span><span class="pill">SatNOGS</span>
-          <span class="pill">Xilinx ISE</span><span class="pill">LaTeX</span>
+          <span class="pill hot">HFSS / CST</span><span class="pill hot">ns-3</span>
+          <span class="pill hot">Python</span><span class="pill">OpenAirInterface</span>
+          <span class="pill">FlexRIC</span><span class="pill">Open5GS</span>
+          <span class="pill">KiCad</span><span class="pill">Embedded C</span>
+          <span class="pill">Verilog HDL</span><span class="pill">Cadence</span>
+          <span class="pill">Contiki-NG</span><span class="pill">Gpredict</span>
+          <span class="pill">SatNOGS</span><span class="pill">LaTeX</span>
         </div>
       </div>
     </div>
@@ -603,35 +771,36 @@ footer{
 </section>
 
 <!-- INTERESTS horizontal scroll -->
-<div class="h-scroll-section">
-  <div style="padding:0 clamp(20px,5vw,60px);margin-bottom:2rem">
-    <div class="sec-label" style="justify-content:flex-start;display:flex;align-items:center;gap:8px">
-      <span style="width:24px;height:1.5px;background:var(--accent);display:block"></span>02 / Areas of Interest
-    </div>
-    <h2 class="sec-title" style="font-family:var(--display);font-size:clamp(2.2rem,4vw,3rem);font-weight:800;line-height:1.05;letter-spacing:-.04em;color:var(--ink)">What drives my curiosity</h2>
+<section class="h-scroll-section" id="interests" aria-labelledby="h-int">
+  <div class="wrap" style="margin-bottom:2rem">
+    <div class="sec-label">02 / Areas of Interest</div>
+    <h2 class="sec-title" id="h-int">What drives my curiosity</h2>
+    <p class="sec-intro" style="margin-bottom:0">Three core research areas, supported by the engineering disciplines that make them real. Hover to pause.</p>
   </div>
   <div style="overflow:hidden">
     <div class="h-scroll-track" id="interests-track"></div>
   </div>
-</div>
+</section>
 
 <!-- EDUCATION -->
 <section class="education-section" id="education">
   <div class="wrap">
     <div class="sec-label reveal">03 / Education</div>
     <h2 class="sec-title reveal">Academic Journey</h2>
+    <p class="sec-intro reveal">A consistent academic record, built alongside research, internships and student leadership.</p>
     <div class="edu-grid">
-      <div class="edu-card reveal">
+      <div class="edu-card main reveal">
         <span class="edu-year">2023 — 2027</span>
-        <h3>B.Tech. Electronics & Communication Engineering</h3>
-        <h4>B.S. Abdur Rahman Crescent Institute of Science & Technology, Chennai</h4>
-        <div class="edu-grade">9.64</div>
-        <div class="edu-grade-lbl">CGPA / 10.0</div>
+        <h3>B.Tech. Electronics &amp; Communication Engineering</h3>
+        <h4>B.S. Abdur Rahman Crescent Institute of Science &amp; Technology, Chennai</h4>
+        <p class="edu-note">Focus on wireless, satellite and RF communication systems. Vice President, Crescent Student Council · General Secretary, SECE · Senior Executive Member, Hobby Electronics Club.</p>
+        <div class="edu-grade">9.66</div>
+        <div class="edu-grade-lbl">CGPA / 10.0 — through semester 6</div>
       </div>
       <div class="edu-card reveal reveal-d1">
         <span class="edu-year">2022 — 2023</span>
         <h3>Higher Secondary Education — Class 12</h3>
-        <h4>Sri Sankara Vidyalaya Matriculation Hr. Sec. School, Chennai</h4>
+        <h4>Sri Sankara Vidyalaya Matriculation Hr. Sec. School, Chennai · Computer Science</h4>
         <div class="edu-grade">89%</div>
         <div class="edu-grade-lbl">Percentage Score</div>
       </div>
@@ -650,79 +819,99 @@ footer{
 <section class="experience-section" id="experience">
   <div class="wrap">
     <div class="sec-label reveal">04 / Experience</div>
-    <h2 class="sec-title reveal" style="color:var(--ink)">Internship &<br>Fellowship Experience</h2>
+    <h2 class="sec-title reveal">Research, Fellowship &amp;<br>Internship Experience</h2>
+    <p class="sec-intro reveal">Satellite systems at IIT Madras, aviation communication at the Airports Authority of India, embedded hardware and applied DSP.</p>
     <div class="exp-grid">
 
-      <!-- IITM — NEW -->
-      <div class="exp-card featured reveal">
-        <div class="iitm-tag">⭐ IIT Madras Summer Fellowship 2026</div>
+      <!-- IITM -->
+      <article class="exp-card featured reveal">
+        <div class="iitm-tag">⭐ IIT Madras · IITMSAT Satellite Programme</div>
         <div class="exp-header">
           <div>
-            <div class="exp-role">Summer Research Fellow — Electrical Engineering</div>
-            <div class="exp-org">Indian Institute of Technology Madras (IIT Madras) · Chennai</div>
+            <h3 class="exp-role">Project Associate — Satellite &amp; Communication Systems</h3>
+            <div class="exp-org">Indian Institute of Technology Madras · Chennai</div>
           </div>
-          <div class="exp-period">May 18, 2026 — Jul 17, 2026</div>
+          <div class="exp-period">Jul 2026 — Present</div>
         </div>
-        <p class="exp-body">Selected for the prestigious IITM Summer Fellowship Programme 2026 in the Department of Electrical Engineering, based on academic credentials. Awarded a stipend of ₹15,000/month for the two-month duration. Reference: SFP/2026/0121, issued by Prof. Shanti Bhattacharya, HoD.</p>
+        <p class="exp-body">Contributing to the IITMSAT student satellite across its payload, attitude control and SDR-based ground segment.</p>
         <div class="exp-points">
-          <div class="exp-point">Working under the Department of Electrical Engineering at IIT Madras on advanced research projects.</div>
-          <div class="exp-point">Engaging with faculty and research groups in domains aligned with communication systems and signal processing.</div>
-          <div class="exp-point">One of the most selective undergraduate research fellowships in India's premier technical institution.</div>
+          <div class="exp-point">Developing an SDR-based ground station in GNU Radio: telemetry reception, satellite tracking, Doppler compensation, adaptive polarisation and maximal-ratio combining.</div>
+          <div class="exp-point">Integrating the payload Attitude Control System (ACS) and supporting ground-station workflows.</div>
+          <div class="exp-point">Planning a new project on High-Altitude Platform Stations (HAPS).</div>
         </div>
-      </div>
+        <div class="sub-role">
+          <div class="exp-header">
+            <div>
+              <h3 class="exp-role">Summer Research Fellow — Electrical Engineering</h3>
+              <div class="exp-org">IIT Madras Summer Fellowship Programme 2026</div>
+            </div>
+            <div class="exp-period">May 18 — Jul 17, 2026</div>
+          </div>
+          <p class="exp-body">Selected for the IITM Summer Fellowship Programme 2026 in the Department of Electrical Engineering, based on academic credentials.</p>
+          <div class="exp-points">
+            <div class="exp-point">Joined the IITMSAT communication systems team, working on uplink and downlink operations, satellite tracking and ground-station workflows.</div>
+            <div class="exp-point">Built and tested GNU Radio signal-processing chains for satellite telemetry.</div>
+            <div class="exp-point">Studied Wi-Fi 8 (IEEE 802.11bn) concepts, including multi-AP coordination, and tested them in ns-3.</div>
+          </div>
+        </div>
+        <div class="exp-tags"><span class="tag" style="background:rgba(244,240,232,.06);border-color:rgba(244,240,232,.12);color:rgba(244,240,232,.7)">GNU Radio</span><span class="tag" style="background:rgba(244,240,232,.06);border-color:rgba(244,240,232,.12);color:rgba(244,240,232,.7)">SDR</span><span class="tag" style="background:rgba(244,240,232,.06);border-color:rgba(244,240,232,.12);color:rgba(244,240,232,.7)">Satellite Tracking</span><span class="tag" style="background:rgba(244,240,232,.06);border-color:rgba(244,240,232,.12);color:rgba(244,240,232,.7)">ns-3</span><span class="tag" style="background:rgba(244,240,232,.06);border-color:rgba(244,240,232,.12);color:rgba(244,240,232,.7)">Python</span></div>
+      </article>
 
       <!-- AAI -->
-      <div class="exp-card reveal">
+      <article class="exp-card reveal">
         <div class="exp-header">
           <div>
-            <div class="exp-role">RF & Communication Systems Intern</div>
-            <div class="exp-org">Airport Authority of India (AAI) · Chennai</div>
+            <h3 class="exp-role">RF &amp; Communication Systems Intern</h3>
+            <div class="exp-org">Airports Authority of India (AAI) · Chennai</div>
           </div>
           <div class="exp-period">Jun 2025 — Jul 2025</div>
         </div>
-        <p class="exp-body">Practical training in Air Traffic Services (ATS) and CNS divisions — Communication, Navigation, and Surveillance — with exposure to both procedural and technical aspects of ATC across Indian FIRs.</p>
+        <p class="exp-body">Practical training in the Air Traffic Services (ATS) and CNS divisions — Communication, Navigation and Surveillance — covering both procedural and technical aspects of air traffic management across Indian FIRs.</p>
         <div class="exp-points">
-          <div class="exp-point">VHF/HF radio telephony, VCSS, AMSS with redundancy and failover protocols in critical communication networks.</div>
-          <div class="exp-point">Hands-on with DVOR, DME, and ILS — signal propagation, glide path & localizer functions, site calibration.</div>
-          <div class="exp-point">Studied PSR, MSSR, and SMR live data flows; Mode A/C/S transponder interrogation, radar data fusion & ADS-B integration.</div>
-          <div class="exp-point">Shadowed real-time ATS operations: flight plan processing, sectorization, airspace management.</div>
+          <div class="exp-point">VHF/HF radio telephony, VCSS and AMSS, with redundancy and failover protocols in critical communication networks.</div>
+          <div class="exp-point">Hands-on exposure to DVOR, DME and ILS — signal propagation, glide path and localizer functions, site calibration.</div>
+          <div class="exp-point">Studied live PSR, MSSR and SMR data flows; Mode A/C/S transponder interrogation, radar data fusion and ADS-B integration.</div>
+          <div class="exp-point">Shadowed real-time ATS operations: flight-plan processing, sectorisation and airspace management.</div>
         </div>
-      </div>
+        <div class="exp-tags"><span class="tag">Radar</span><span class="tag">Navigation Aids</span><span class="tag">VHF/HF</span><span class="tag">ADS-B</span></div>
+      </article>
 
-      <!-- Sathya Jyothi -->
-      <div class="exp-card reveal">
+      <!-- Robovision -->
+      <article class="exp-card reveal">
         <div class="exp-header">
           <div>
-            <div class="exp-role">Audio Mixing & DSP Intern</div>
+            <h3 class="exp-role">Embedded Systems &amp; PCB Design Intern</h3>
+            <div class="exp-org">Robovision Pvt Ltd · Chennai</div>
+          </div>
+          <div class="exp-period">Feb 2025 — Jun 2025</div>
+        </div>
+        <p class="exp-body">Electronics and Embedded Systems division — PCB design, development and testing for STEM education modules and internal R&amp;D projects.</p>
+        <div class="exp-points">
+          <div class="exp-point">Designed custom PCBs in KiCad for robotics prototypes and STEM kits, including motor-driver and sensor boards — schematic to layout to review.</div>
+          <div class="exp-point">Built real-time embedded applications on ESP32 and Arduino with Embedded C, debugging and optimising firmware for reliable hardware performance.</div>
+          <div class="exp-point">Designed electronic subsystems for internal robotics projects.</div>
+          <div class="exp-point">Supported STEM workshops and technical mentorship for school and college students.</div>
+        </div>
+        <div class="exp-tags"><span class="tag">KiCad</span><span class="tag">ESP32</span><span class="tag">Arduino</span><span class="tag">Embedded C</span></div>
+      </article>
+
+      <!-- Sathya Jyothi -->
+      <article class="exp-card reveal">
+        <div class="exp-header">
+          <div>
+            <h3 class="exp-role">Audio Mixing &amp; DSP Intern</h3>
             <div class="exp-org">Sathya Jyothi Films · Chennai</div>
           </div>
           <div class="exp-period">Jun 2025 — Jul 2025</div>
         </div>
-        <p class="exp-body">Assisted in professional audio mixing and post-production workflows for film projects, applying ECE core concepts in a real-world creative studio environment.</p>
+        <p class="exp-body">Professional audio mixing and post-production for film projects, applying core ECE concepts in a real studio environment.</p>
         <div class="exp-points">
-          <div class="exp-point">Applied DSP concepts — digital filtering, EQ, noise reduction, and dynamic range control in production.</div>
-          <div class="exp-point">Hands-on with mixing consoles, DAWs, and professional studio microphones including Neumann TLM 102.</div>
-          <div class="exp-point">Spatial audio adjustments, signal routing, and analog/digital processing for enhanced audio clarity.</div>
+          <div class="exp-point">Applied DSP — digital filtering, equalisation, noise reduction and dynamic range control — in production.</div>
+          <div class="exp-point">Worked with mixing consoles, DAWs and professional studio microphones including the Neumann TLM 102.</div>
+          <div class="exp-point">Spatial audio adjustment, signal routing, and analog/digital processing for clarity and impact.</div>
         </div>
-      </div>
-
-      <!-- Robovision -->
-      <div class="exp-card reveal">
-        <div class="exp-header">
-          <div>
-            <div class="exp-role">Embedded Systems & PCB Design Intern</div>
-            <div class="exp-org">Robovision Pvt Ltd · Chennai</div>
-          </div>
-          <div class="exp-period">Feb 2025 — Present</div>
-        </div>
-        <p class="exp-body">Contributing to the Electronics and Embedded Systems division with focus on PCB design, development, and testing for STEM education modules and internal R&D projects.</p>
-        <div class="exp-points">
-          <div class="exp-point">Hands-on with ESP32, Arduino, and various sensors for real-time embedded application development.</div>
-          <div class="exp-point">Designing custom PCBs for prototyping and STEM kits using KiCad — schematic to layout to review.</div>
-          <div class="exp-point">Embedded C programming, debugging, and code optimisation for reliable hardware performance.</div>
-          <div class="exp-point">Supporting STEM workshops and technical mentorship for school and college students.</div>
-        </div>
-      </div>
+        <div class="exp-tags"><span class="tag">DSP</span><span class="tag">Pro Tools</span><span class="tag">Signal Chain</span></div>
+      </article>
     </div>
   </div>
 </section>
@@ -732,9 +921,21 @@ footer{
   <div class="wrap">
     <div class="sec-label reveal">05 / Projects</div>
     <h2 class="sec-title reveal">Hardware · Software · Research</h2>
-    <div class="projects-grid" id="proj-grid">
-      <!-- injected by JS -->
+    <p class="sec-intro reveal">Research studies, antenna designs and engineering builds — each with its tools, its status and, where measured, its result.</p>
+    <div class="projects-filter reveal" id="filters" role="group" aria-label="Filter projects">
+      <button class="filter-btn active" type="button" data-f="all" aria-pressed="true">All</button>
+      <button class="filter-btn" type="button" data-f="net" aria-pressed="false">Wireless &amp; Networks</button>
+      <button class="filter-btn" type="button" data-f="ant" aria-pressed="false">Antennas &amp; RF</button>
+      <button class="filter-btn" type="button" data-f="sat" aria-pressed="false">Satellite &amp; SDR</button>
+      <button class="filter-btn" type="button" data-f="emb" aria-pressed="false">Embedded &amp; IoT</button>
+      <button class="filter-btn" type="button" data-f="ai" aria-pressed="false">AI &amp; Vision</button>
+      <button class="filter-btn" type="button" data-f="vlsi" aria-pressed="false">VLSI</button>
     </div>
+    <div class="proj-legend reveal">
+      <span class="st st-pub">Published</span><span class="st st-rev">Under Review</span><span class="st st-on">In Progress</span><span class="st st-done">Completed</span>
+      <span id="projShown" aria-live="polite"></span>
+    </div>
+    <div class="projects-grid" id="proj-grid"></div>
   </div>
 </section>
 
@@ -742,40 +943,100 @@ footer{
 <section class="pub-section" id="publications">
   <div class="wrap">
     <div class="sec-label reveal">06 / Publications</div>
-    <h2 class="sec-title reveal">IEEE Published Research</h2>
+    <h2 class="sec-title reveal">Research &amp; Publications</h2>
+    <p class="sec-intro reveal">Published work in IEEE conferences and an engineering-education journal, with further manuscripts in review.</p>
+
+    <div class="pub-group-h reveal"><h3>Published</h3><span class="st st-pub">4 papers</span></div>
     <div class="pub-grid">
-      <div class="pub-card reveal">
-        <div class="pub-badge">IEEE</div>
+      <article class="pub-card reveal">
+        <div class="pub-badge journal">JEET</div>
         <div>
-          <div class="pub-conf">IEEE ICUIS 2024 · 4th International Conference on Ubiquitous Computing and Intelligent Information Systems</div>
-          <div class="pub-title">Driver Weariness and Alcoholic Intoxication Detection System</div>
-          <div class="pub-desc">Real-time system for monitoring driver fatigue and alcohol intoxication using blink rate detection, pulse monitoring, and alcohol sensors — with emergency alert capabilities, enhancing road safety through intelligent signal processing.</div>
+          <div class="pub-conf">Journal of Engineering Education Transformations · Vol. 39, Special Issue 4 · June 2026</div>
+          <h4 class="pub-title">Fostering RF Engineering Competencies Through AI-Integrated Project-Based Learning</h4>
+          <p class="pub-desc">An AI-integrated project-based learning framework for RF engineering education, built around the design of a 28 GHz microstrip patch antenna.</p>
+          <div class="pub-meta"><span class="tag">Journal</span><span class="tag">RF Education</span><span class="tag">28 GHz Antenna</span></div>
         </div>
-      </div>
-      <div class="pub-card reveal">
-        <div class="pub-badge">IEEE</div>
-        <div>
-          <div class="pub-conf">IEEE ICINVENTS 2025 · First International Conference on Innovations in Engineering and Next-Generation Technologies for Sustainability</div>
-          <div class="pub-title">Review of Beam Steering at 60 GHz in Millimeter Wave Systems</div>
-          <div class="pub-desc">Comprehensive review of beam steering techniques at 60 GHz in millimeter wave systems, covering phased array architectures, beamforming algorithms, and performance analysis for next-generation wireless communication.</div>
-        </div>
-      </div>
-      <div class="pub-card reveal" style="border-color:rgba(201,168,76,.3)">
+        <div class="pub-year">2026</div>
+      </article>
+      <article class="pub-card reveal">
         <div class="pub-badge award">🏆</div>
         <div>
           <div class="pub-conf">IEEE Nilgiris Global Summit 2026 · Best Paper Award</div>
-          <div class="pub-title">AI-Based Road Infrastructure Monitoring (YOLOv8 Pothole Detection)</div>
-          <div class="pub-desc">Implemented a YOLOv8-based real-time system for detecting potholes and cracks, awarded Best Paper at the Nilgiris Global Summit 2026 for contributions to smart road infrastructure monitoring.</div>
+          <h4 class="pub-title">AI-Based Road Infrastructure Monitoring (YOLOv8 Pothole Detection)</h4>
+          <p class="pub-desc">A YOLOv8-based real-time system for detecting potholes and cracks, deployed on Raspberry Pi with GPS geotagging — awarded Best Paper for its contribution to smart road-infrastructure monitoring.</p>
+          <div class="pub-meta"><span class="tag">Conference</span><span class="tag">YOLOv8</span><span class="tag">Edge AI</span></div>
         </div>
-      </div>
-      <div class="pub-card reveal" style="border-color:rgba(0,71,255,.2)">
-        <div class="pub-badge" style="background:var(--blue)">5+</div>
+        <div class="pub-year">2026</div>
+      </article>
+      <article class="pub-card reveal">
+        <div class="pub-badge">IEEE</div>
         <div>
-          <div class="pub-conf">Under Publication · 4 Journal Papers Under Review + 5 Conference Papers Pending</div>
-          <div class="pub-title">Active Research Pipeline (2025–2026)</div>
-          <div class="pub-desc">Ongoing research in Doppler shift in OFDM-LEO systems, narrowband FM anti-jamming via GNU Radio, 6TiSCH IoT LLN optimisation, LDPC-coded MIMO over Rayleigh fading, CNN-based spine abnormality detection, THz NOMA/OMA uplink analysis.</div>
+          <div class="pub-conf">IEEE ICINVENTS 2025 · First International Conference on Innovations in Engineering and Next-Generation Technologies for Sustainability · Nov 2025</div>
+          <h4 class="pub-title">Review of Beam Steering at 60 GHz in Millimeter Wave Systems</h4>
+          <p class="pub-desc">A review of beam-steering techniques at 60 GHz, including reconfigurable intelligent surfaces and metasurface-based steering, phased-array architectures and beamforming for 5G and emerging 6G systems.</p>
+          <div class="pub-meta"><span class="tag">Conference</span><span class="tag">mmWave</span><span class="tag">RIS</span></div>
         </div>
+        <div class="pub-year">2025</div>
+      </article>
+      <article class="pub-card reveal">
+        <div class="pub-badge">IEEE</div>
+        <div>
+          <div class="pub-conf">IEEE ICUIS 2024 · 4th International Conference on Ubiquitous Computing and Intelligent Information Systems</div>
+          <h4 class="pub-title">Driver Weariness and Alcoholic Intoxication Detection System</h4>
+          <p class="pub-desc">Real-time monitoring of driver fatigue and alcohol intoxication using blink-rate detection, pulse monitoring and alcohol sensors, with emergency alerts to improve road safety.</p>
+          <div class="pub-meta"><span class="tag">Conference</span><span class="tag">Embedded</span><span class="tag">Sensors</span></div>
+        </div>
+        <div class="pub-year">2024</div>
+      </article>
+    </div>
+
+    <div class="pub-group-h reveal"><h3>Under Review &amp; In Press</h3><span class="st st-rev">4 journal · 5 conference</span></div>
+    <div class="pub-grid">
+      <article class="pub-card reveal">
+        <div class="pub-badge review">J</div>
+        <div>
+          <div class="pub-conf">Submitted · Computer Communications (Elsevier)</div>
+          <h4 class="pub-title">Wi-Fi 8 Multi-AP Coordination in ns-3 (IEEE 802.11bn)</h4>
+          <p class="pub-desc">Packet-level models of coordinated spatial reuse and non-primary channel access over 1,361 paired runs; NPCA cut 95th-percentile delay by 72%, and the study found and fixed a channel-access bug in ns-3.43.</p>
+        </div>
+        <div class="pub-year">2026</div>
+      </article>
+      <article class="pub-card reveal">
+        <div class="pub-badge review">J</div>
+        <div>
+          <div class="pub-conf">IAENG · Peer review completed · Shortlisted in top 10% · Final acceptance awaited</div>
+          <h4 class="pub-title">SAT-A: Adaptive DAO-ACK Timeout for RPL in 6TiSCH</h4>
+          <p class="pub-desc">A hop-, ETX- and queue-aware retransmission timer, validated over 889 Contiki-NG/Cooja simulation runs and on nRF52840 hardware.</p>
+        </div>
+        <div class="pub-year">2026</div>
+      </article>
+      <article class="pub-card reveal">
+        <div class="pub-badge review">C</div>
+        <div>
+          <div class="pub-conf">IEEE ICRM · Under publication</div>
+          <h4 class="pub-title">THz Uplink NOMA vs OMA</h4>
+          <p class="pub-desc">Two-user NOMA-SIC versus TDMA over 0.1–1 THz with molecular absorption and Rayleigh fading; a closed-form power-gap expression explains the NOMA BER floor, with a 16–26% Shannon-rate gain.</p>
+        </div>
+        <div class="pub-year">2026</div>
+      </article>
+    </div>
+
+    <div class="pipeline reveal">
+      <div>
+        <div class="big">9</div>
+        <h4>Papers in the research pipeline</h4>
+        <p>Four journal manuscripts under review and five conference papers under publication, alongside ongoing research in:</p>
       </div>
+      <ul class="pipe-list">
+        <li>Doppler shift in OFDM-based LEO satellite systems</li>
+        <li>Narrowband FM anti-jamming via GNU Radio</li>
+        <li>6TiSCH IoT low-power network optimisation</li>
+        <li>LDPC-coded MIMO over Rayleigh fading</li>
+        <li>CNN-based spine abnormality detection</li>
+        <li>THz NOMA / OMA uplink analysis</li>
+        <li>High-Altitude Platform Station communication</li>
+        <li>Wi-Fi 8 multi-AP coordination</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -784,27 +1045,31 @@ footer{
 <section class="achieve-section" id="achievements">
   <div class="wrap">
     <div class="sec-label reveal">07 / Achievements</div>
-    <h2 class="sec-title reveal">Awards & Milestones</h2>
+    <h2 class="sec-title reveal">Awards &amp; Milestones</h2>
+    <p class="sec-intro reveal">Recognition for research, design and presentation, and contributions to large technical events.</p>
     <div class="achieve-grid">
       <div class="achieve-card accent-card reveal">
+        <span class="achieve-yr">2026</span>
         <span class="achieve-icon">🥇</span>
         <h3>1st Place — AEROCREST'26 Hackathon</h3>
-        <p>Designed a Mars habitat (ALSH) focused on sustainability, structural efficiency, and in-situ resource utilisation.</p>
+        <p>Designed a Mars habitat (ALSH) focused on sustainability, structural efficiency and in-situ resource utilisation.</p>
       </div>
       <div class="achieve-card reveal reveal-d1">
+        <span class="achieve-yr">2026</span>
         <span class="achieve-icon">🏆</span>
         <h3>Best Paper Award — IEEE Nilgiris Global Summit 2026</h3>
         <p>Recognised for AI-based road infrastructure monitoring using YOLOv8 for real-time pothole detection.</p>
       </div>
       <div class="achieve-card reveal reveal-d2">
+        <span class="achieve-yr">2025</span>
         <span class="achieve-icon">🎖️</span>
         <h3>Best Paper Presentation — ICMINT'25, SRMIST</h3>
         <p>Awarded for "Nivora" — an IoT and ML-based real-time SOS and surveillance system.</p>
       </div>
       <div class="achieve-card reveal">
-        <span class="achieve-icon">🎤</span>
-        <h3>TEDx BSA Crescent — Organising Team</h3>
-        <p>Contributed to planning and execution of a large-scale TEDx event following global standards with cross-functional coordination.</p>
+        <span class="achieve-icon">🎓</span>
+        <h3>IIT Madras Summer Fellowship 2026</h3>
+        <p>Selected for the Summer Fellowship Programme in the Department of Electrical Engineering on academic credentials.</p>
       </div>
       <div class="achieve-card reveal reveal-d1">
         <span class="achieve-icon">⚡</span>
@@ -813,8 +1078,33 @@ footer{
       </div>
       <div class="achieve-card reveal reveal-d2">
         <span class="achieve-icon">🌐</span>
-        <h3>8+ National & International Conferences</h3>
-        <p>Attended and presented at conferences gaining exposure to emerging research in ECE and communication systems.</p>
+        <h3>8+ National &amp; International Conferences</h3>
+        <p>Attended conferences across ECE and communication systems, gaining exposure to emerging research.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section class="lead-section" id="leadership">
+  <div class="wrap">
+    <div class="sec-label reveal">08 / Leadership</div>
+    <h2 class="sec-title reveal">Leadership &amp; Responsibilities</h2>
+    <p class="sec-intro reveal">Serving the student community and sharing technical knowledge through hands-on workshops.</p>
+    <div class="lead-grid">
+      <div class="lead-col reveal">
+        <h3><span>🏛️</span> Positions of Responsibility</h3>
+        <div class="lead-item"><b>Vice President</b><em>2026 — Present</em><span>Crescent Student Council, BSA Crescent Institute</span></div>
+        <div class="lead-item"><b>General Secretary</b><em>Current</em><span>Society of Electronics and Communication Engineering (SECE), Department of ECE</span></div>
+        <div class="lead-item"><b>Senior Executive Member</b><em>Current</em><span>Hobby Electronics Club (HEC), BSA Crescent</span></div>
+        <div class="lead-item"><b>Organising Team Member</b><em>TEDx</em><span>TEDx BSA Crescent — planning and execution of a large-scale event following global TEDx standards</span></div>
+        <div class="lead-item"><b>Secretary, Bureau of Indian Standards Club</b><em>2021 — Present</em><span>Pilot batch; represented Sri Sankara Vidyalaya as President</span></div>
+      </div>
+      <div class="lead-col reveal reveal-d1">
+        <h3><span>🛠️</span> Workshops &amp; Events Led</h3>
+        <div class="lead-item"><b>Software Defined Radio Workshop</b><em>GNU Radio</em><span>Hands-on session covering NBFM and BPSK modulation, DSP blocks and real-time signal analysis for third-year students</span></div>
+        <div class="lead-item"><b>3-Day Electronics, PCB &amp; IoT Workshop</b><em>30+ participants</em><span>PCB design in EasyEDA — schematic, routing, Gerber and BOM — with coordinated IoT sessions</span></div>
+        <div class="lead-item"><b>Circuit Quest, SPECTRON'26</b><em>350+ participants</em><span>National-level circuit design competition with multi-round challenges in circuit analysis and problem-solving</span></div>
       </div>
     </div>
   </div>
@@ -823,55 +1113,66 @@ footer{
 <!-- SKILLS -->
 <section class="skills-section" id="skills">
   <div class="wrap">
-    <div class="sec-label reveal">08 / Technical Skills</div>
-    <h2 class="sec-title reveal" style="color:var(--paper)">The Engineering Toolkit</h2>
+    <div class="sec-label reveal">09 / Technical Skills</div>
+    <h2 class="sec-title reveal">The Engineering Toolkit</h2>
+    <p class="sec-intro reveal">Tools and methods used across the research and projects above.</p>
     <div class="skills-grid">
       <div class="skill-group reveal">
-        <div class="sg-title">📡 RF & Comms Tools</div>
+        <div class="sg-title">📡 RF &amp; Comms Tools</div>
         <div class="sg-pills">
           <span class="sg-pill">GNU Radio</span><span class="sg-pill">MATLAB</span>
-          <span class="sg-pill">HFSS</span><span class="sg-pill">CST</span>
-          <span class="sg-pill">Open5GS</span><span class="sg-pill">Gpredict</span>
+          <span class="sg-pill">Ansys HFSS</span><span class="sg-pill">CST Studio</span>
+          <span class="sg-pill">Open5GS</span><span class="sg-pill">OpenAirInterface</span>
+          <span class="sg-pill">FlexRIC</span><span class="sg-pill">Gpredict</span>
           <span class="sg-pill">SatNOGS</span>
         </div>
       </div>
       <div class="skill-group reveal reveal-d1">
-        <div class="sg-title">🔌 Embedded & PCB</div>
+        <div class="sg-title">📶 Networking &amp; Simulation</div>
         <div class="sg-pills">
-          <span class="sg-pill">KiCad</span><span class="sg-pill">EasyEDA</span>
-          <span class="sg-pill">Arduino IDE</span><span class="sg-pill">Keil µVision</span>
-          <span class="sg-pill">Multisim</span><span class="sg-pill">ESP32</span>
-          <span class="sg-pill">nRF52840</span>
+          <span class="sg-pill">ns-3</span><span class="sg-pill">Contiki-NG</span>
+          <span class="sg-pill">Cooja</span><span class="sg-pill">MQTT</span>
+          <span class="sg-pill">InfluxDB</span><span class="sg-pill">Grafana</span>
+          <span class="sg-pill">Cisco Packet Tracer</span>
         </div>
       </div>
       <div class="skill-group reveal reveal-d2">
+        <div class="sg-title">🔌 Embedded &amp; PCB</div>
+        <div class="sg-pills">
+          <span class="sg-pill">KiCad</span><span class="sg-pill">EasyEDA</span>
+          <span class="sg-pill">Altium Designer</span><span class="sg-pill">Arduino IDE</span>
+          <span class="sg-pill">Keil µVision</span><span class="sg-pill">Multisim</span>
+          <span class="sg-pill">ESP32</span><span class="sg-pill">STM32</span>
+          <span class="sg-pill">nRF52840</span><span class="sg-pill">Raspberry Pi</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
         <div class="sg-title">💻 Programming</div>
         <div class="sg-pills">
           <span class="sg-pill">Embedded C</span><span class="sg-pill">Verilog HDL</span>
           <span class="sg-pill">Python</span><span class="sg-pill">MATLAB Script</span>
           <span class="sg-pill">C / C++</span><span class="sg-pill">LaTeX</span>
-          <span class="sg-pill">Assembly (8086/8051)</span>
+          <span class="sg-pill">Assembly (8086/8051/TMS320C5x)</span>
         </div>
       </div>
-      <div class="skill-group reveal">
-        <div class="sg-title">⚙️ VLSI & Design</div>
+      <div class="skill-group reveal reveal-d1">
+        <div class="sg-title">⚙️ VLSI &amp; Design</div>
         <div class="sg-pills">
           <span class="sg-pill">Cadence (Genus/Innovus)</span>
           <span class="sg-pill">Xilinx ISE</span>
           <span class="sg-pill">RTL to GDSII</span>
-          <span class="sg-pill">Cisco Packet Tracer</span>
           <span class="sg-pill">Creo</span>
         </div>
       </div>
-      <div class="skill-group reveal reveal-d1">
-        <div class="sg-title">🌐 Web & Productivity</div>
+      <div class="skill-group reveal reveal-d2">
+        <div class="sg-title">🌐 Web &amp; Productivity</div>
         <div class="sg-pills">
           <span class="sg-pill">HTML</span><span class="sg-pill">CSS</span>
           <span class="sg-pill">JavaScript</span><span class="sg-pill">Canva</span>
           <span class="sg-pill">Notion</span><span class="sg-pill">Microsoft Office</span>
         </div>
       </div>
-      <div class="skill-group reveal reveal-d2">
+      <div class="skill-group reveal">
         <div class="sg-title">🤝 Soft Skills</div>
         <div class="sg-pills">
           <span class="sg-pill">Communication</span><span class="sg-pill">Leadership</span>
@@ -879,6 +1180,17 @@ footer{
           <span class="sg-pill">Adaptability</span><span class="sg-pill">Decision Making</span>
         </div>
       </div>
+    </div>
+    <div class="train reveal">
+      <h3>Workshops &amp; Training Attended</h3>
+      <ul class="train-list">
+        <li><b>Antenna Workshop</b> — VHF Slim Jim design (144 MHz, HAM)</li>
+        <li><b>VLSI Workshop</b> — RTL to GDSII (Cadence)</li>
+        <li><b>PCB Workshop</b> — KiCad (MIT Chennai, Anna University)</li>
+        <li><b>VLSI &amp; Digital Verification</b> — Guest lecture (Qualcomm expert)</li>
+        <li><b>AI/ML in Signal Processing</b> — Guest lecture (Dr. Jeyasingh Pathrose)</li>
+        <li><b>GDC I-NDUCT &amp; Vinnai Thodu 2.0</b> — Innovation, entrepreneurship &amp; pitching bootcamps</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -888,17 +1200,20 @@ footer{
   <div class="wrap">
     <div class="contact-grid">
       <div class="reveal">
-        <div class="sec-label">09 / Contact</div>
+        <div class="sec-label">10 / Contact</div>
         <h2 class="contact-cta">Let's build<br><em>something great</em></h2>
-        <p style="color:var(--muted);line-height:1.9;font-size:.97rem">Open to research collaborations, internships, and interesting engineering conversations. Whether it's RF systems, embedded platforms, or 5G simulations — I'm all ears.</p>
+        <p style="color:var(--muted);line-height:1.9;font-size:.97rem">Open to research collaborations, graduate study, internships and engineering roles. Whether it's satellite systems, wireless networks, antenna design or embedded platforms — I'm all ears.</p>
         <div class="contact-links">
-          <a href="mailto:tejeswarbalasubramanian@gmail.com" class="clink">
-            <div class="clink-icon">✉️</div>
-            <div class="clink-text"><h5>Email</h5><p>tejeswarbalasubramanian@gmail.com</p></div>
-          </a>
-          <a href="https://www.linkedin.com/in/tejeswar-balasubramanian-15443629b" target="_blank" rel="noopener" class="clink">
+          <div class="clink-row">
+            <a href="mailto:tejeswarbalasubramanian@gmail.com" class="clink">
+              <div class="clink-icon">✉️</div>
+              <div class="clink-text"><h5>Email</h5><p>tejeswarbalasubramanian@gmail.com</p></div>
+            </a>
+            <button class="copy-btn" id="copyMail" type="button">Copy</button>
+          </div>
+          <a href="https://www.linkedin.com/in/tejeswar-n-b-15443629b/" target="_blank" rel="noopener" class="clink">
             <div class="clink-icon">💼</div>
-            <div class="clink-text"><h5>LinkedIn</h5><p>linkedin.com/in/tejeswar-balasubramanian</p></div>
+            <div class="clink-text"><h5>LinkedIn</h5><p>linkedin.com/in/tejeswar-n-b-15443629b</p></div>
           </a>
           <a href="https://github.com/Tejeswar-06" target="_blank" rel="noopener" class="clink">
             <div class="clink-icon">🐙</div>
@@ -908,183 +1223,205 @@ footer{
             <div class="clink-icon">📞</div>
             <div class="clink-text"><h5>Phone</h5><p>+91 94443 79672</p></div>
           </a>
+          <a href="resume.pdf" class="clink">
+            <div class="clink-icon">📄</div>
+            <div class="clink-text"><h5>Curriculum Vitae</h5><p>Download CV (PDF)</p></div>
+          </a>
         </div>
       </div>
       <div class="reveal reveal-d1">
         <div class="contact-form">
-          <form id="cform">
+          <form id="cform" novalidate>
             <div class="form-row">
-              <div class="form-field"><label>Name</label><input type="text" class="form-input" placeholder="Your name" required></div>
-              <div class="form-field"><label>Email</label><input type="email" class="form-input" placeholder="you@email.com" required></div>
+              <div class="form-field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" class="form-input" placeholder="Your name" autocomplete="name" required></div>
+              <div class="form-field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" class="form-input" placeholder="you@email.com" autocomplete="email" required></div>
             </div>
-            <div class="form-field"><label>Subject</label><input type="text" class="form-input" placeholder="What's this about?" required></div>
-            <div class="form-field"><label>Message</label><textarea class="form-input" placeholder="Tell me about your project or idea…" required></textarea></div>
+            <div class="form-field"><label for="f-subj">Subject</label><input id="f-subj" name="subject" type="text" class="form-input" placeholder="What's this about?" required></div>
+            <div class="form-field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" class="form-input" placeholder="Tell me about your project, position or idea…" required></textarea></div>
             <button type="submit" class="submit-btn" id="sbtn">Send Message →</button>
+            <p class="form-note" id="fnote" aria-live="polite">Opens your email app with the message ready to send.</p>
           </form>
         </div>
       </div>
     </div>
   </div>
 </section>
+</main>
 
 <!-- FOOTER -->
 <footer>
   <div class="wrap foot-inner">
-    <div class="foot-copy">© 2026 Tejeswar N B · Built with passion ⚡</div>
+    <div class="foot-copy">© 2026 Tejeswar N B · Chennai, India</div>
     <div class="foot-links">
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
       <a href="#publications">Publications</a>
+      <a href="resume.pdf">CV</a>
       <a href="#contact">Contact</a>
     </div>
   </div>
 </footer>
 
-<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<button id="scrollTop" type="button" aria-label="Back to top">↑</button>
 
 <script>
+(()=>{
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
 /* ── LOADER ── */
-window.addEventListener('load',()=>{
-  setTimeout(()=>{
-    document.getElementById('loader').classList.add('done');
-    setTimeout(()=>document.getElementById('loader').remove(),700);
-  },1700);
-});
+const loader=$('#loader');
+const hideLoader=()=>{if(!loader||loader.classList.contains('done'))return;loader.classList.add('done');setTimeout(()=>loader.remove(),800);};
+if(still){loader.remove()}else{window.addEventListener('load',()=>setTimeout(hideLoader,900));setTimeout(hideLoader,3000);}
 
-/* ── CURSOR ── */
-const dot=document.querySelector('#cur .dot');
-const ring=document.querySelector('#cur .ring');
-let mx=0,my=0,rx=0,ry=0;
-document.addEventListener('mousemove',e=>{
-  mx=e.clientX;my=e.clientY;
-  dot.style.left=mx+'px';dot.style.top=my+'px';
-});
-(function animRing(){
-  rx+=(mx-rx)*.1;ry+=(my-ry)*.1;
-  ring.style.left=rx+'px';ring.style.top=ry+'px';
-  requestAnimationFrame(animRing);
-})();
-
-/* ── NAV ── */
-const nav=document.getElementById('nav');
-window.addEventListener('scroll',()=>{
-  nav.classList.toggle('scrolled',scrollY>60);
-  document.getElementById('scrollTop').classList.toggle('show',scrollY>500);
-});
-
-/* ── MARQUEE DATA ── */
-const marqItems=['RF Systems','Embedded Design','PCB Layout','Signal Processing','VLSI','GNU Radio','MATLAB','5G Research','Satellite Comms','IEEE Published','IIT Madras Fellow'];
-const track=document.getElementById('mtrack');
-const full=[...marqItems,...marqItems,...marqItems,...marqItems];
-full.forEach(t=>{
-  const el=document.createElement('div');
-  el.className='marquee-item';
-  el.innerHTML=`${t} <span class="dot">✦</span>`;
-  track.appendChild(el);
-});
-
-/* ── INTERESTS DATA ── */
-const interests=[
-  {icon:'📡',title:'Communication Systems',desc:'Wireless comms, FHSS, NOMA vs OMA, ATC/CNS protocols, and reliable data transmission through noisy environments.'},
-  {icon:'🔌',title:'Embedded Systems & IoT',desc:'Real-time solutions with ESP32, Arduino, nRF52840 — sensor integration, motor drivers, and cloud-connected devices.'},
-  {icon:'🖨️',title:'PCB Design',desc:'Production-ready PCBs for robotics and STEM using KiCad and EasyEDA, from schematic to fabrication.'},
-  {icon:'🧮',title:'VLSI Design',desc:'Verilog HDL and Cadence RTL-to-GDSII flow — logic synthesis to physical design and verification.'},
-  {icon:'🌊',title:'Digital Signal Processing',desc:'DSP in audio post-production and wireless comms — filtering, equalization, Doppler correction, and BER analysis.'},
-  {icon:'🛰️',title:'Satellite Communications',desc:'LEO ground stations, Doppler shift compensation, OFDM channel simulation, automated pass scheduling.'},
-  {icon:'🤖',title:'AI/ML in Engineering',desc:'CNN-based medical imaging, YOLOv8 road monitoring, neural network power allocation for satellite systems.'},
-  {icon:'📶',title:'5G / mmWave Systems',desc:'Open5GS virtualised 5G core, 28 GHz phased array antennas, beam steering at 60 GHz.'},
-];
-const itrack=document.getElementById('interests-track');
-[...interests,...interests].forEach(d=>{
-  const el=document.createElement('div');
-  el.className='interest-chip';
-  el.innerHTML=`<span class="ic-icon">${d.icon}</span><h3>${d.title}</h3><p>${d.desc}</p>`;
-  itrack.appendChild(el);
-});
-
-/* ── PROJECTS DATA ── */
-const projects=[
-  {n:'01',icon:'🚗',title:'Driver Weariness & Alcohol Detection System',desc:'Real-time driver monitoring using drowsiness detection, blink rate, and pulse sensing with emergency alert mechanism.',tags:['Computer Vision','IoT','IEEE Published'],dark:true},
-  {n:'02',icon:'📡',title:'FHSS Anti-Jamming Communication System',desc:'Frequency-Hopping Spread Spectrum using GNU Radio against narrowband jammers. Simulated NBFM with Gaussian noise, BER & spectral efficiency analysis, AI/ML adaptive channel selection.',tags:['GNU Radio','SDR','FHSS','Anti-Jamming']},
-  {n:'03',icon:'📶',title:'NOMA vs OMA Performance Analysis',desc:'MATLAB simulation comparing spectral efficiency, throughput, and user fairness under Rayleigh fading channels. Highlights NOMA\'s advantages for 5G and IoT dense networks.',tags:['MATLAB','NOMA','5G','Fading Channels']},
-  {n:'04',icon:'🛰️',title:'NeuroSat — AI-Based Power Allocation in LEO Systems',desc:'Neural network model for optimising power allocation under Doppler effects in satellite communication systems.',tags:['Python','Neural Network','LEO','Satellite'],dark:true},
-  {n:'05',icon:'📻',title:'5G Core-Based Virtual Communication System',desc:'Implemented wireless voice and video call setup using virtualised 5G core (Open5GS) and RAN architecture.',tags:['Open5GS','5G','VoIP','RAN']},
-  {n:'06',icon:'🔬',title:'28 GHz Phased Array Antenna (1×16)',desc:'Designed and analysed a mmWave phased array patch antenna for beam steering applications in next-gen wireless.',tags:['HFSS','mmWave','Antenna','Beam Steering']},
-  {n:'07',icon:'🛡️',title:'NIVORA — Intelligent SOS & IoT Surveillance',desc:'IoT safety solution using Nordic nRF52840, GPS, ML assistance, and cloud. SOS alerts, location tracking, Telegram/Blynk notifications.',tags:['nRF52840','GPS','IoT','ML']},
-  {n:'08',icon:'❄️',title:'Smart Cold Chain Monitoring System',desc:'Low-cost, battery-less sensor system for real-time temperature tracking in rural fishery and perishable supply chains with NFC-based data access.',tags:['NFC','IoT','Sensors','Battery-less']},
-  {n:'09',icon:'🔧',title:'Hall Effect Sensor Interface with FPGA',desc:'Verilog implementation on Spartan-3 FPGA for precise signal detection — contactless current sensing, motor control & industrial automation.',tags:['Verilog','FPGA','Xilinx','Spartan-3']},
-  {n:'10',icon:'🌐',title:'Multi-Node Communication using nRF52840',desc:'Implemented wireless communication between multiple nodes for low-power embedded networking applications.',tags:['nRF52840','BLE','Embedded','Mesh']},
-  {n:'11',icon:'🛸',title:'SDR-Based Beam Steering System',desc:'Developing beam steering using GNU Radio on FR4-based setup for adaptive wireless communication. Active research project.',tags:['GNU Radio','SDR','Beam Steering','FR4'],wip:true},
-  {n:'12',icon:'🔭',title:'Low-Cost LEO Satellite Ground Station',desc:'Cost-effective ground station for LEO satellites with antenna tracking, Doppler correction, and automated pass scheduling.',tags:['Gpredict','SatNOGS','Doppler','LEO'],wip:true},
-];
-const grid=document.getElementById('proj-grid');
-projects.forEach(p=>{
-  const el=document.createElement('div');
-  el.className='proj-card reveal'+(p.dark?' dark':'');
-  el.innerHTML=`
-    <div class="proj-num">${p.n}</div>
-    <div class="proj-icon">${p.icon}</div>
-    ${p.wip?'<div class="wip-badge">In Progress</div>':''}
-    <h3>${p.title}</h3>
-    <p>${p.desc}</p>
-    <div class="tag-row">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
-  `;
-  grid.appendChild(el);
-});
-
-/* ── REVEAL OBSERVER ── */
-const obs=new IntersectionObserver(es=>{
-  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}});
-},{threshold:.1});
-document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
-
-/* ── HERO COUNTERS ── */
-function counter(id,target,dec=0,delay=0){
-  setTimeout(()=>{
-    const el=document.getElementById(id);if(!el)return;
-    const t0=performance.now();
-    (function go(now){
-      const p=Math.min((now-t0)/1600,1),e=1-Math.pow(1-p,3);
-      el.textContent=dec?(e*target).toFixed(0):Math.round(e*target);
-      if(p<1)requestAnimationFrame(go);
-    })(t0);
-  },delay);
+/* ── CURSOR (fine pointers only) ── */
+if(matchMedia('(pointer:fine)').matches&&!still){
+  document.body.classList.add('has-cur');
+  const dot=$('#cur .dot'),ring=$('#cur .ring');
+  let mx=-100,my=-100,rx=-100,ry=-100;
+  document.addEventListener('mousemove',e=>{document.body.classList.add('cur-moved');mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';});
+  (function animRing(){rx+=(mx-rx)*.15;ry+=(my-ry)*.15;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing);})();
 }
 
-const heroObs=new IntersectionObserver(es=>{
-  if(es[0].isIntersecting){
-    counter('c1',9,0,400);
-    counter('c2',15,0,600);
-    counter('c3',4,0,800);
-    heroObs.disconnect();
-  }
-},{threshold:.3});
-heroObs.observe(document.querySelector('.hero'));
+/* ── NAV, PROGRESS, SCROLL TOP ── */
+const nav=$('#nav'),prog=$('#prog'),top=$('#scrollTop');
+const onScroll=()=>{
+  const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+  nav.classList.toggle('scrolled',y>60);
+  top.classList.toggle('show',y>600);
+  prog.style.transform=`scaleX(${h>0?y/h:0})`;
+};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+top.addEventListener('click',()=>scrollTo({top:0,behavior:still?'auto':'smooth'}));
 
-/* ── PROJ CARD GLOW ── */
-document.querySelectorAll('.proj-card').forEach(card=>{
-  card.addEventListener('mousemove',e=>{
-    const r=card.getBoundingClientRect();
-    card.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
-    card.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+/* mobile menu */
+const burger=$('#burger');
+const setMenu=o=>{nav.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Close menu':'Open menu');};
+burger.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
+$$('#navLinks a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+
+/* active section indicator */
+const navMap=new Map($$('#navLinks a').map(a=>[a.getAttribute('href').slice(1),a]));
+const secIds=['about','interests','education','experience','projects','publications','achievements','leadership','skills','contact'];
+const alias={interests:'about',leadership:'achievements'};
+const secObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const id=alias[e.target.id]||e.target.id;navMap.forEach(a=>a.classList.remove('active'));const a=navMap.get(id);if(a)a.classList.add('active');}})},{rootMargin:'-45% 0px -50% 0px'});
+secIds.forEach(id=>{const s=document.getElementById(id);if(s)secObs.observe(s)});
+
+/* ── MARQUEE ── */
+const marqItems=['Wireless Communication','Satellite Systems','IITMSAT · IIT Madras','Antenna Design','Wi-Fi 8','Open RAN','5G / 6G','Software Defined Radio','Signal Processing','PCB Design','Embedded Systems','IEEE Published'];
+$('#mtrack').innerHTML=[...marqItems,...marqItems].map(t=>`<div class="marquee-item">${t} <span class="dot">✦</span></div>`).join('');
+
+/* ── INTERESTS ── */
+const interests=[
+  {icon:'📶',core:true,title:'Wireless Networks',desc:'Wi-Fi 8 (IEEE 802.11bn) multi-AP coordination, Open RAN telemetry, 5G core and low-power 6TiSCH IoT networks.'},
+  {icon:'📡',core:true,title:'Antenna Design',desc:'28 GHz phased and patch arrays, free-form terahertz antennas for 6G, beam steering and sidelobe control.'},
+  {icon:'🛰️',core:true,title:'Satellite Communications',desc:'SDR ground stations, Doppler compensation, satellite tracking, LEO links and High-Altitude Platform Stations.'},
+  {icon:'📻',title:'Software Defined Radio',desc:'GNU Radio signal chains, FHSS anti-jamming, NBFM and BPSK modulation, real-time signal analysis.'},
+  {icon:'🌊',title:'Digital Signal Processing',desc:'Filtering, equalisation, Doppler correction and BER analysis — in wireless links and audio production.'},
+  {icon:'🔌',title:'Embedded Systems & IoT',desc:'Real-time solutions with ESP32, Arduino and nRF52840 — sensor integration, motor drivers and cloud devices.'},
+  {icon:'🖨️',title:'PCB Design',desc:'Production-ready PCBs for robotics and STEM using KiCad and EasyEDA, from schematic to fabrication.'},
+  {icon:'🧮',title:'VLSI Design',desc:'Verilog HDL and the Cadence RTL-to-GDSII flow — logic synthesis to physical design and verification.'},
+  {icon:'🤖',title:'AI/ML in Engineering',desc:'YOLOv8 road monitoring, CNN-based medical imaging and neural-network power allocation for satellites.'},
+];
+const card=d=>`<div class="interest-chip${d.core?' core':''}"><span class="ic-icon">${d.icon}</span>${d.core?'<span class="ic-tag">Core research</span>':''}<h3>${d.title}</h3><p>${d.desc}</p></div>`;
+$('#interests-track').innerHTML=interests.map(card).join('')+(still?'':interests.map(card).join('').replace(/class="interest-chip/g,'aria-hidden="true" class="interest-chip'));
+
+/* ── PROJECTS ── */
+const CAT={net:'Wireless & Networks',ant:'Antennas & RF',sat:'Satellite & SDR',emb:'Embedded & IoT',ai:'AI & Vision',vlsi:'VLSI'};
+const ST={pub:['st-pub','Published'],rev:['st-rev','Under Review'],on:['st-on','In Progress'],done:['st-done','Completed']};
+const projects=[
+  {icon:'📶',c:'net',s:'rev',span:true,dark:true,title:'Wi-Fi 8 Multi-AP Coordination (IEEE 802.11bn)',metric:['−72%','95th-percentile delay with non-primary channel access'],desc:'Packet-level ns-3 models of coordinated spatial reuse and non-primary channel access, evaluated over 1,361 paired runs. The study also identified and fixed a channel-access bug in ns-3.43.',out:'Submitted to Computer Communications (Elsevier)',tags:['ns-3','IEEE 802.11bn','C++','Python']},
+  {icon:'🛰️',c:'sat',s:'on',title:'IITMSAT SDR Ground Station',desc:'Contributing to the IITMSAT payload, ACS and SDR-based ground station — telemetry reception, adaptive polarisation, maximal-ratio combining and Doppler compensation.',out:'IIT Madras · Project Associate',tags:['GNU Radio','SDR','Satellite Tracking']},
+  {icon:'📡',c:'net',s:'done',title:'Open RAN Adaptive Telemetry',metric:['−57.9%','monitoring overhead'],desc:'Traffic-state-aware adaptive telemetry framework on OAI and FlexRIC with MQTT, InfluxDB and Grafana, keeping real-time change detection.',tags:['OAI','FlexRIC','MQTT','Grafana']},
+  {icon:'🎯',c:'ant',s:'done',title:'28 GHz Wide-Angle Phased Array',metric:['±70°','beam steering · −35 dB sidelobes'],desc:'Cavity-backed array element with a WAIM layer, scaled from 2×2 to 8×8, with optimised amplitude and phase weights.',tags:['Ansys HFSS','mmWave','Beam Steering']},
+  {icon:'✨',c:'ant',s:'done',title:'Free-Form THz Monopole for UWB 6G Links',metric:['≥157%','fractional bandwidth · 87–94% efficiency'],desc:'Gold-on-COC THz antenna with an evolution-strategy-optimised contour covering 0.72 to over 6 THz.',tags:['CST Studio','THz','Optimisation']},
+  {icon:'📐',c:'ant',s:'done',title:'28 GHz Stripline-Fed Patch Arrays',metric:['10–18 dBi','realised gain'],desc:'Aperture-coupled 1×1 to 1×8 arrays with buried stripline feed, via fences and parasitic patches; produced reusable CST macros.',tags:['CST Studio','Patch Array']},
+  {icon:'📊',c:'net',s:'rev',title:'THz Uplink NOMA vs OMA',metric:['+16–26%','Shannon-rate gain'],desc:'Two-user NOMA-SIC vs TDMA over 0.1–1 THz with molecular absorption and Rayleigh fading; closed-form power-gap expression explains the NOMA BER floor (~5×10⁻³).',out:'IEEE ICRM · Under publication',tags:['MATLAB','NOMA','THz']},
+  {icon:'🔁',c:'net',s:'rev',title:'Adaptive DAO-ACK Timeout for RPL in 6TiSCH',metric:['889','simulation runs + nRF52840 hardware'],desc:'SAT-A, a hop-, ETX- and queue-aware retransmission timer, validated in Cooja and on real hardware.',out:'IAENG · Peer review completed, top 10% shortlist',tags:['Contiki-NG','Cooja','nRF52840']},
+  {icon:'🔬',c:'ant',s:'done',title:'28 GHz Phased Array Antenna (1×16)',desc:'Designed and analysed a mmWave phased-array patch antenna for beam-steering applications in next-generation wireless.',tags:['HFSS','mmWave','Antenna','Beam Steering']},
+  {icon:'🛸',c:'sat',s:'on',title:'SDR-Based Beam Steering System',desc:'Developing beam steering using GNU Radio on an FR4-based setup for adaptive wireless communication.',tags:['GNU Radio','SDR','Beam Steering','FR4']},
+  {icon:'🔭',c:'sat',s:'on',title:'Low-Cost LEO Satellite Ground Station',desc:'Cost-effective ground station for LEO satellites with antenna tracking, Doppler correction and automated pass scheduling.',tags:['Gpredict','SatNOGS','Doppler','LEO']},
+  {icon:'🧠',c:'sat',s:'done',dark:true,title:'NeuroSat — AI-Based Power Allocation in LEO Systems',desc:'Neural-network model for optimising power allocation under Doppler effects in satellite communication systems.',tags:['Python','Neural Network','LEO','Satellite']},
+  {icon:'📻',c:'sat',s:'done',title:'FHSS Anti-Jamming Communication System',desc:'Frequency-hopping spread spectrum in GNU Radio against narrowband jammers — NBFM with Gaussian noise, BER and spectral-efficiency analysis, and AI/ML adaptive channel selection.',tags:['GNU Radio','SDR','FHSS','Anti-Jamming']},
+  {icon:'📞',c:'net',s:'done',title:'5G Core-Based Virtual Communication System',desc:'Wireless voice and video call setup using a virtualised 5G core (Open5GS) and RAN architecture.',tags:['Open5GS','5G','VoIP','RAN']},
+  {icon:'📈',c:'net',s:'done',title:'NOMA vs OMA Performance Analysis',desc:'MATLAB simulation of spectral efficiency, throughput and user fairness under Rayleigh fading, highlighting NOMA for dense 5G and IoT networks.',tags:['MATLAB','NOMA','5G','Fading Channels']},
+  {icon:'🚗',c:'emb',s:'pub',dark:true,title:'Driver Weariness & Alcohol Detection System',desc:'Real-time driver monitoring using drowsiness detection, blink rate and pulse sensing, with an emergency alert mechanism.',out:'IEEE ICUIS 2024',tags:['Computer Vision','IoT','Sensors']},
+  {icon:'🛣️',c:'ai',s:'pub',title:'Edge Road Damage Detection',desc:'YOLOv8n detector on Raspberry Pi with GPS geotagging and an offline upload queue for automated road-maintenance reporting.',out:'Best Paper Award · IEEE Nilgiris Global Summit 2026',tags:['YOLOv8','Raspberry Pi','GPS']},
+  {icon:'🛡️',c:'emb',s:'done',title:'NIVORA — Intelligent SOS & IoT Surveillance',desc:'IoT safety solution using Nordic nRF52840, GPS, ML assistance and cloud — SOS alerts, location tracking, Telegram/Blynk notifications.',out:'Best Paper Presentation · ICMINT\'25',tags:['nRF52840','GPS','IoT','ML']},
+  {icon:'❄️',c:'emb',s:'done',title:'Smart Cold Chain Monitoring System',desc:'Low-cost, battery-less sensor system for real-time temperature tracking in rural fishery and perishable supply chains with NFC-based data access.',tags:['NFC','IoT','Sensors','Battery-less']},
+  {icon:'🌐',c:'emb',s:'done',title:'Multi-Node Communication using nRF52840',desc:'Wireless communication between multiple nodes for low-power embedded networking applications.',tags:['nRF52840','BLE','Embedded','Mesh']},
+  {icon:'🩻',c:'ai',s:'done',title:'Spine X-Ray Classification',metric:['96.4%','accuracy'],desc:'Leakage-free 5-fold pipeline with duplicate removal using MobileNetV2, with Grad-CAM explanations and statistical testing.',tags:['MobileNetV2','Grad-CAM','Python']},
+  {icon:'🦐',c:'ai',s:'done',title:'Shrimp Larvae Counting & Sizing',desc:'Deep-learning pipeline that counts and sizes shrimp post-larvae from smartphone images for low-cost hatchery stock estimation.',tags:['YOLO','Computer Vision']},
+  {icon:'🔧',c:'vlsi',s:'done',title:'Hall Effect Sensor Interface with FPGA',desc:'Verilog implementation on a Spartan-3 FPGA for precise signal detection — contactless current sensing, motor control and industrial automation.',tags:['Verilog','FPGA','Xilinx','Spartan-3']},
+];
+const grid=$('#proj-grid');
+grid.innerHTML=projects.map((p,i)=>`
+  <article class="proj-card${p.dark?' dark':''}${p.span?' span2':''}" data-c="${p.c}">
+    <div class="proj-num" aria-hidden="true">${String(i+1).padStart(2,'0')}</div>
+    <div class="proj-top"><div class="proj-icon" aria-hidden="true">${p.icon}</div><span class="st ${ST[p.s][0]}">${ST[p.s][1]}</span></div>
+    <div class="proj-cat">${CAT[p.c]}</div>
+    <h3>${p.title}</h3>
+    ${p.metric?`<div class="proj-metric"><b>${p.metric[0]}</b><span>${p.metric[1]}</span></div>`:''}
+    <p>${p.desc}</p>
+    ${p.out?`<div class="proj-out">→ ${p.out}</div>`:''}
+    <div class="tag-row">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+  </article>`).join('');
+const cards=$$('.proj-card');
+$('#projStat').dataset.to=cards.length;$('#projStat').textContent=cards.length;
+const shown=$('#projShown');
+const fbtns=$$('.filter-btn');
+fbtns.forEach(b=>{
+  const f=b.dataset.f,n=f==='all'?cards.length:cards.filter(c=>c.dataset.c===f).length;
+  b.insertAdjacentHTML('beforeend',`<sup>${n}</sup>`);
+  b.addEventListener('click',()=>{
+    fbtns.forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',x===b)});
+    let k=0;
+    cards.forEach(c=>{const on=f==='all'||c.dataset.c===f;c.hidden=!on;c.classList.remove('pop');if(on){k++;if(!still){void c.offsetWidth;c.classList.add('pop')}}});
+    shown.textContent=`Showing ${k} of ${cards.length}`;
   });
 });
+shown.textContent=`Showing ${cards.length} of ${cards.length}`;
 
-/* ── CONTACT FORM ── */
-document.getElementById('cform').addEventListener('submit',e=>{
+/* card glow */
+cards.forEach(c=>c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');c.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');}));
+
+/* ── REVEAL ── */
+const rv=$$('.reveal');
+if(still||!('IntersectionObserver' in window)){rv.forEach(el=>el.classList.add('in'))}
+else{
+  const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}})},{threshold:.08,rootMargin:'0px 0px -5% 0px'});
+  rv.forEach(el=>obs.observe(el));
+}
+
+/* ── HERO COUNTERS ── */
+const counts=$$('.count');
+const run=()=>counts.forEach((el,i)=>{
+  const to=+el.dataset.to,dec=+(el.dataset.dec||0);
+  if(still){el.textContent=to.toFixed(dec);return}
+  setTimeout(()=>{const t0=performance.now();(function go(now){const p=Math.min((now-t0)/1600,1),e=1-Math.pow(1-p,3);el.textContent=(e*to).toFixed(dec);if(p<1)requestAnimationFrame(go)})(t0)},still?0:1100+i*150);
+});
+const heroObs=new IntersectionObserver(es=>{if(es[0].isIntersecting){run();heroObs.disconnect()}},{threshold:.3});
+heroObs.observe($('#heroStats'));
+
+/* ── CONTACT ── */
+$('#copyMail').addEventListener('click',async e=>{
+  const b=e.currentTarget;
+  try{await navigator.clipboard.writeText('tejeswarbalasubramanian@gmail.com');b.textContent='Copied ✓'}catch(err){b.textContent='Copy failed'}
+  setTimeout(()=>b.textContent='Copy',2200);
+});
+$('#cform').addEventListener('submit',e=>{
   e.preventDefault();
-  const btn=document.getElementById('sbtn');
-  btn.textContent='Message Sent ✓';btn.style.background='#16a34a';
-  setTimeout(()=>{btn.textContent='Send Message →';btn.style.background='';e.target.reset();},3000);
+  const f=e.target,note=$('#fnote');
+  const fields=[f.name,f.email,f.subject,f.message];
+  fields.forEach(x=>x.classList.toggle('err',!x.value.trim()));
+  const bad=fields.find(x=>!x.value.trim());
+  if(bad){note.textContent='Please fill in every field.';bad.focus();return}
+  const body=`${f.message.value.trim()}\n\n— ${f.name.value.trim()} (${f.email.value.trim()})`;
+  location.href=`mailto:tejeswarbalasubramanian@gmail.com?subject=${encodeURIComponent(f.subject.value.trim())}&body=${encodeURIComponent(body)}`;
+  note.textContent='Your email app should now open with the message ready. If not, write to tejeswarbalasubramanian@gmail.com.';
 });
-
-/* ── SMOOTH SCROLL ── */
-document.querySelectorAll('a[href^="#"]').forEach(a=>{
-  a.addEventListener('click',e=>{
-    const t=document.querySelector(a.getAttribute('href'));
-    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
-  });
-});
+})();
 </script>
 </body>
 </html>
